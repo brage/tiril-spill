@@ -1,0 +1,54 @@
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<rect width="800" height="500" fill="#FFF3E0"/>
+<rect y="328" width="800" height="172" fill="#DCEDC8"/>
+<rect x="0" y="0" width="800" height="18" fill="#FF8A65"/>
+<rect x="0" y="18" width="800" height="18" fill="#FFD54F"/>
+<rect x="0" y="36" width="800" height="18" fill="#AED581"/>
+<rect x="0" y="54" width="800" height="18" fill="#64B5F6"/>
+<rect x="35" y="85" width="17" height="258" fill="#795548" rx="5"/>
+<rect x="346" y="85" width="17" height="258" fill="#795548" rx="5"/>
+<rect x="35" y="124" width="328" height="25" fill="#8D6E63" rx="6"/>
+<rect x="35" y="210" width="328" height="25" fill="#8D6E63" rx="6"/>
+<circle cx="90" cy="104" r="27" fill="#FFCC80"/>
+<circle cx="90" cy="80" r="21" fill="#FFCC80"/>
+<circle cx="74" cy="71" r="10" fill="#FFCC80"/>
+<circle cx="108" cy="71" r="10" fill="#FFCC80"/>
+<circle cx="86" cy="79" r="3.5" fill="#5D4037"/>
+<circle cx="96" cy="79" r="3.5" fill="#5D4037"/>
+<circle cx="91" cy="79" r="6.5" fill="#FFB74D"/>
+<path d="M84,87 Q91,94 98,87" stroke="#5D4037" stroke-width="2.2" fill="none"/>
+<rect x="148" y="100" width="70" height="35" fill="#F44336" rx="7"/>
+<rect x="160" y="86" width="48" height="20" fill="#E53935" rx="7"/>
+<circle cx="162" cy="137" r="13" fill="#212121"/>
+<circle cx="202" cy="137" r="13" fill="#212121"/>
+<circle cx="162" cy="137" r="7" fill="#9E9E9E"/>
+<circle cx="202" cy="137" r="7" fill="#9E9E9E"/>
+<rect x="164" y="90" width="33" height="16" fill="#90CAF9" rx="4"/>
+<path d="M152,104 L160,104 L152,117 Z" fill="white" opacity="0.28"/>
+<circle cx="274" cy="104" r="27" fill="#42A5F5"/>
+<path d="M251,90 Q274,104 297,90" stroke="white" stroke-width="2.5" fill="none"/>
+<path d="M251,120 Q274,106 297,120" stroke="white" stroke-width="2.5" fill="none"/>
+<circle cx="263" cy="94" r="9" fill="white" opacity="0.18"/>
+<rect x="48" y="170" width="38" height="38" fill="#FF5722" rx="4"/><text x="66" y="195" text-anchor="middle" font-size="20" fill="white" font-weight="800">A</text>
+<rect x="96" y="170" width="38" height="38" fill="#FFD600" rx="4"/><text x="114" y="195" text-anchor="middle" font-size="20" font-weight="800">B</text>
+<rect x="144" y="170" width="38" height="38" fill="#00BCD4" rx="4"/><text x="162" y="195" text-anchor="middle" font-size="20" fill="white" font-weight="800">C</text>
+<rect x="192" y="170" width="38" height="38" fill="#E040FB" rx="4"/><text x="210" y="195" text-anchor="middle" font-size="20" fill="white" font-weight="800">D</text>
+<rect x="240" y="170" width="38" height="38" fill="#4CAF50" rx="4"/><text x="258" y="195" text-anchor="middle" font-size="20" fill="white" font-weight="800">E</text>
+<ellipse cx="598" cy="320" rx="110" ry="28" fill="#A1887F"/>
+<ellipse cx="592" cy="264" rx="78" ry="62" fill="#FFCC80"/>
+<ellipse cx="664" cy="210" rx="46" ry="40" fill="#FFCC80"/>
+<polygon points="646,172 664,188 638,196" fill="#FFB74D"/>
+<polygon points="666,175 680,192 650,198" fill="#FFB74D"/>
+<circle cx="672" cy="205" r="8" fill="#5D4037"/>
+<circle cx="674" cy="203" r="3.5" fill="white"/>
+<path d="M515,273 Q492,296 504,334" fill="#8D6E63" stroke="#795548" stroke-width="5"/>
+<path d="M484,338 Q592,311 700,338" stroke="#795548" stroke-width="15" fill="none" stroke-linecap="round"/>
+<rect x="650" y="195" width="14" height="48" fill="#FF8F00" rx="5"/>
+<rect x="643" y="192" width="28" height="12" fill="#FFB300" rx="5"/>
+<rect x="353" y="363" width="14" height="56" fill="#F44336" rx="7" transform="rotate(-15,360,391)"/>
+<rect x="378" y="358" width="14" height="56" fill="#FFD600" rx="7" transform="rotate(5,385,386)"/>
+<rect x="402" y="361" width="14" height="56" fill="#4CAF50" rx="7" transform="rotate(-8,409,389)"/>
+<rect x="426" y="356" width="14" height="56" fill="#2196F3" rx="7" transform="rotate(12,433,384)"/>
+<rect x="450" y="361" width="14" height="56" fill="#E040FB" rx="7" transform="rotate(-4,457,389)"/>
+<text x="400" y="492" text-anchor="middle" font-size="20" fill="#E65100" font-family="Nunito,sans-serif" font-weight="800">Lekerommet! 🎠🎨</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="tile" width="44" height="44" patternUnits="userSpaceOnUse">
+    <rect width="44" height="44" fill="#E3F2FD"/>
+    <rect width="43" height="43" fill="none" stroke="#BBDEFB" stroke-width="1.5"/>
+  </pattern>
+  <linearGradient id="rw2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#B3E5FC"/><stop offset="100%" stop-color="#E3F2FD"/>
+  </linearGradient>
+</defs>
+<rect width="800" height="500" fill="url(#rw2)"/>
+<rect y="328" width="800" height="172" fill="url(#tile)"/>
+<rect x="0" y="230" width="800" height="66" fill="#81D4FA"/>
+<rect x="0" y="230" width="800" height="9" fill="#4FC3F7" opacity="0.6"/>
+<rect x="0" y="275" width="318" height="62" fill="#FFECB3" rx="6"/>
+<rect x="0" y="275" width="318" height="11" fill="white" opacity="0.14" rx="6"/>
+<rect x="484" y="275" width="316" height="62" fill="#FFECB3" rx="6"/>
+<rect x="484" y="275" width="316" height="11" fill="white" opacity="0.14" rx="6"/>
+<rect x="12" y="66" width="258" height="142" fill="#FFCA28" rx="10"/>
+<rect x="278" y="66" width="242" height="142" fill="#FFCA28" rx="10"/>
+<rect x="530" y="66" width="258" height="142" fill="#FFCA28" rx="10"/>
+<rect x="12" y="66" width="258" height="22" fill="white" opacity="0.12" rx="10"/>
+<rect x="278" y="66" width="242" height="22" fill="white" opacity="0.12" rx="10"/>
+<rect x="530" y="66" width="258" height="22" fill="white" opacity="0.12" rx="10"/>
+<rect x="104" y="138" width="72" height="9" fill="#FF8F00" rx="4"/>
+<rect x="366" y="138" width="72" height="9" fill="#FF8F00" rx="4"/>
+<rect x="622" y="138" width="72" height="9" fill="#FF8F00" rx="4"/>
+<rect x="110" y="245" width="148" height="38" fill="#78909C" rx="6"/>
+<rect x="120" y="251" width="58" height="23" fill="#546E7A" rx="4"/>
+<rect x="186" y="251" width="58" height="23" fill="#546E7A" rx="4"/>
+<rect x="180" y="232" width="16" height="34" fill="#9E9E9E" rx="6"/>
+<circle cx="188" cy="234" r="8" fill="#BDBDBD"/>
+<rect x="516" y="245" width="170" height="38" fill="#37474F" rx="6"/>
+<circle cx="540" cy="256" r="13" fill="#455A64"/>
+<circle cx="576" cy="256" r="13" fill="#455A64"/>
+<circle cx="630" cy="256" r="13" fill="#FF5722" opacity="0.58"/>
+<circle cx="668" cy="256" r="13" fill="#FF5722" opacity="0.28"/>
+<rect x="190" y="342" width="420" height="124" fill="#FFECB3" rx="20"/>
+<rect x="190" y="342" width="420" height="19" fill="white" opacity="0.12" rx="20"/>
+<rect x="214" y="462" width="22" height="38" fill="#FFB300" rx="6"/>
+<rect x="564" y="462" width="22" height="38" fill="#FFB300" rx="6"/>
+<rect x="110" y="356" width="76" height="88" fill="#FF8F00" rx="14"/>
+<rect x="110" y="328" width="76" height="44" fill="#FF6F00" rx="12"/>
+<rect x="614" y="356" width="76" height="88" fill="#FF8F00" rx="14"/>
+<rect x="614" y="328" width="76" height="44" fill="#FF6F00" rx="12"/>
+<rect x="346" y="275" width="108" height="72" fill="#F8BBD9" rx="10"/>
+<rect x="346" y="275" width="108" height="17" fill="#F48FB1" rx="10"/>
+<rect x="346" y="298" width="108" height="23" fill="#FCE4EC" opacity="0.6"/>
+<path d="M346,275 Q360,266 372,275 Q384,266 396,275 Q408,266 420,275 Q432,266 444,275 Q450,266 454,275" fill="none" stroke="white" stroke-width="5"/>
+<rect x="364" y="251" width="10" height="27" fill="#FFCC02"/>
+<rect x="388" y="247" width="10" height="30" fill="#FF80AB"/>
+<rect x="412" y="250" width="10" height="28" fill="#80DEEA"/>
+<circle cx="369" cy="249" r="6" fill="#FF6F00"/>
+<circle cx="393" cy="245" r="6" fill="#FF6F00"/>
+<circle cx="417" cy="248" r="6" fill="#FF6F00"/>
+<circle cx="369" cy="244" r="9" fill="#FFE082" opacity="0.58"/>
+<circle cx="393" cy="240" r="9" fill="#FFE082" opacity="0.58"/>
+<circle cx="417" cy="243" r="9" fill="#FFE082" opacity="0.58"/>
+<ellipse cx="400" cy="346" rx="68" ry="13" fill="#CE93D8"/>
+<rect x="388" y="346" width="24" height="19" fill="#BA68C8" rx="4"/>
+<ellipse cx="400" cy="365" rx="36" ry="11" fill="#AB47BC"/>
+<text x="400" y="492" text-anchor="middle" font-size="20" fill="#01579B" font-family="Nunito,sans-serif" font-weight="800">Bursdagskake! 🎂🎉</text>
+</svg>

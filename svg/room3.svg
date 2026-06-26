@@ -1,0 +1,51 @@
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="rf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F3E5F5"/><stop offset="100%" stop-color="#CE93D8"/></linearGradient>
+  <linearGradient id="rw3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F3E8FF"/><stop offset="100%" stop-color="#E8D0FF"/></linearGradient>
+</defs>
+<rect width="800" height="500" fill="url(#rw3)"/>
+<rect y="328" width="800" height="172" fill="url(#rf3)"/>
+<text x="44" y="76" font-size="22" opacity="0.2">⭐</text><text x="164" y="128" font-size="17" opacity="0.2">✨</text>
+<text x="294" y="56" font-size="26" opacity="0.2">⭐</text><text x="434" y="98" font-size="20" opacity="0.2">✨</text>
+<text x="564" y="68" font-size="24" opacity="0.2">⭐</text><text x="694" y="46" font-size="17" opacity="0.2">✨</text>
+<rect x="144" y="80" width="14" height="266" fill="#FFD54F" rx="5"/>
+<rect x="442" y="80" width="14" height="266" fill="#FFD54F" rx="5"/>
+<rect x="130" y="74" width="336" height="35" fill="#FF80AB" rx="12"/>
+<rect x="130" y="74" width="336" height="14" fill="white" opacity="0.18" rx="12"/>
+<path d="M144,108 Q124,196 140,272" fill="#FF80AB" opacity="0.4"/>
+<path d="M456,108 Q476,196 460,272" fill="#FF80AB" opacity="0.4"/>
+<rect x="140" y="190" width="320" height="172" fill="#F8BBD9" rx="24"/>
+<path d="M140,208 Q300,155 460,208" fill="#F48FB1" stroke="#EC407A" stroke-width="3.5"/>
+<rect x="140" y="205" width="320" height="15" fill="white" opacity="0.1"/>
+<rect x="128" y="318" width="344" height="30" fill="#F06292" rx="12"/>
+<rect x="158" y="230" width="118" height="75" fill="white" rx="16"/>
+<ellipse cx="216" cy="232" rx="42" ry="9" fill="white" opacity="0.45"/>
+<rect x="288" y="230" width="118" height="75" fill="white" rx="16"/>
+<ellipse cx="346" cy="232" rx="42" ry="9" fill="white" opacity="0.45"/>
+<rect x="144" y="292" width="312" height="63" fill="#CE93D8" rx="14"/>
+<rect x="144" y="292" width="312" height="14" fill="white" opacity="0.11" rx="14"/>
+<text x="228" y="330" font-size="22" opacity="0.62">🌸</text>
+<text x="293" y="330" font-size="22" opacity="0.62">💜</text>
+<text x="360" y="330" font-size="22" opacity="0.62">🌸</text>
+<polygon points="238,64 258,38 300,52 342,38 362,64" fill="#FFD700" stroke="#FF8F00" stroke-width="2.5"/>
+<circle cx="258" cy="42" r="7.5" fill="#FF1744"/>
+<circle cx="300" cy="50" r="7.5" fill="#2196F3"/>
+<circle cx="342" cy="42" r="7.5" fill="#4CAF50"/>
+<ellipse cx="300" cy="63" rx="68" ry="6.5" fill="#FFB300" opacity="0.28"/>
+<rect x="558" y="192" width="198" height="170" fill="#CE93D8" rx="14"/>
+<rect x="558" y="192" width="198" height="22" fill="white" opacity="0.12" rx="14"/>
+<rect x="568" y="206" width="84" height="66" fill="#BA68C8" rx="8"/>
+<rect x="664" y="206" width="84" height="66" fill="#BA68C8" rx="8"/>
+<rect x="568" y="284" width="84" height="66" fill="#BA68C8" rx="8"/>
+<rect x="664" y="284" width="84" height="66" fill="#BA68C8" rx="8"/>
+<rect x="594" y="236" width="34" height="8" fill="#FFD54F" rx="3"/>
+<rect x="690" y="236" width="34" height="8" fill="#FFD54F" rx="3"/>
+<rect x="594" y="314" width="34" height="8" fill="#FFD54F" rx="3"/>
+<rect x="690" y="314" width="34" height="8" fill="#FFD54F" rx="3"/>
+<rect x="574" y="122" width="174" height="82" fill="#B3E5FC" rx="56"/>
+<rect x="574" y="122" width="174" height="82" fill="none" stroke="#FFD54F" stroke-width="6" rx="56"/>
+<path d="M588,128 L620,128 L588,160 Z" fill="white" opacity="0.26"/>
+<ellipse cx="307" cy="436" rx="218" ry="52" fill="#CE93D8" opacity="0.35"/>
+<ellipse cx="307" cy="436" rx="170" ry="40" fill="#F8BBD9" opacity="0.35"/>
+<text x="400" y="492" text-anchor="middle" font-size="20" fill="#4A148C" font-family="Nunito,sans-serif" font-weight="800">Søt prinsesseseng! 👸✨</text>
+</svg>

@@ -1,0 +1,278 @@
+<svg id="nb-svg" viewBox="0 0 1050 430" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1565C0"/>
+      <stop offset="38%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#B3E5FC"/>
+    </linearGradient>
+    <linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#81C784"/><stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A5D6A7"/><stop offset="100%" stop-color="#66BB6A"/>
+    </linearGradient>
+    <linearGradient id="gRoad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78909C"/><stop offset="100%" stop-color="#546E7A"/>
+    </linearGradient>
+    <radialGradient id="gSun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="55%" stop-color="#FFD740"/>
+      <stop offset="100%" stop-color="#FFD740" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="h1w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EF5350"/><stop offset="100%" stop-color="#B71C1C"/>
+    </linearGradient>
+    <linearGradient id="h1r" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C62828"/><stop offset="100%" stop-color="#7F0000"/>
+    </linearGradient>
+    <linearGradient id="h2w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#AB47BC"/><stop offset="100%" stop-color="#4A148C"/>
+    </linearGradient>
+    <linearGradient id="h3w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF176"/><stop offset="100%" stop-color="#F9A825"/>
+    </linearGradient>
+    <linearGradient id="h3r" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF8F00"/><stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="h4w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F48FB1"/><stop offset="100%" stop-color="#C2185B"/>
+    </linearGradient>
+    <linearGradient id="h5w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#26C6DA"/><stop offset="100%" stop-color="#00695C"/>
+    </linearGradient>
+    <linearGradient id="gWin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E3F2FD"/><stop offset="100%" stop-color="#81D4FA"/>
+    </linearGradient>
+    <filter id="fSh" x="-12%" y="-12%" width="124%" height="148%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="rgba(0,0,0,0.22)"/>
+    </filter>
+  </defs>
+  <rect width="1050" height="430" fill="url(#gSky)"/>
+  <!-- Sun -->
+  <circle cx="920" cy="62" r="70" fill="url(#gSun)" opacity="0.5"/>
+  <circle cx="920" cy="62" r="40" fill="#FFD740"/>
+  <circle cx="920" cy="62" r="32" fill="#FFCA28"/>
+  <circle cx="907" cy="50" r="12" fill="#FFF9C4" opacity="0.3"/>
+  <g stroke="#FFD740" stroke-width="4" stroke-linecap="round" opacity="0.55">
+    <line x1="920" y1="8" x2="920" y2="-2"/><line x1="958" y1="24" x2="966" y2="14"/>
+    <line x1="974" y1="62" x2="986" y2="62"/><line x1="958" y1="100" x2="966" y2="110"/>
+    <line x1="920" y1="116" x2="920" y2="128"/><line x1="882" y1="100" x2="874" y2="110"/>
+    <line x1="866" y1="62" x2="854" y2="62"/><line x1="882" y1="24" x2="874" y2="14"/>
+  </g>
+  <!-- Clouds -->
+  <g class="nc">
+    <ellipse cx="130" cy="60" rx="68" ry="30" fill="white" opacity="0.92"/>
+    <ellipse cx="100" cy="72" rx="44" ry="26" fill="white" opacity="0.92"/>
+    <ellipse cx="172" cy="72" rx="42" ry="24" fill="white" opacity="0.92"/>
+  </g>
+  <g class="nc">
+    <ellipse cx="490" cy="46" rx="58" ry="26" fill="white" opacity="0.88"/>
+    <ellipse cx="460" cy="58" rx="38" ry="22" fill="white" opacity="0.88"/>
+    <ellipse cx="526" cy="57" rx="36" ry="20" fill="white" opacity="0.88"/>
+  </g>
+  <g class="nc">
+    <ellipse cx="720" cy="78" rx="50" ry="23" fill="white" opacity="0.82"/>
+    <ellipse cx="694" cy="90" rx="34" ry="19" fill="white" opacity="0.82"/>
+    <ellipse cx="750" cy="89" rx="32" ry="17" fill="white" opacity="0.82"/>
+  </g>
+  <!-- Hills -->
+  <ellipse cx="200" cy="314" rx="270" ry="62" fill="url(#gHill)" opacity="0.48"/>
+  <ellipse cx="600" cy="320" rx="310" ry="56" fill="url(#gHill)" opacity="0.4"/>
+  <ellipse cx="1000" cy="318" rx="230" ry="52" fill="url(#gHill)" opacity="0.44"/>
+  <rect y="304" width="1050" height="126" fill="url(#gGrass)"/>
+  <rect y="304" width="1050" height="20" fill="#A5D6A7" opacity="0.55"/>
+  <rect y="314" width="1050" height="18" fill="#ECEFF1"/>
+  <rect y="319" width="1050" height="2.5" fill="#CFD8DC" opacity="0.7"/>
+  <rect y="332" width="1050" height="32" fill="url(#gRoad)"/>
+  <g fill="#FFFDE7">
+    <rect x="0" y="345" width="58" height="5" rx="2.5"/>
+    <rect x="120" y="345" width="58" height="5" rx="2.5"/>
+    <rect x="240" y="345" width="58" height="5" rx="2.5"/>
+    <rect x="360" y="345" width="58" height="5" rx="2.5"/>
+    <rect x="480" y="345" width="58" height="5" rx="2.5"/>
+    <rect x="600" y="345" width="58" height="5" rx="2.5"/>
+    <rect x="720" y="345" width="58" height="5" rx="2.5"/>
+    <rect x="840" y="345" width="58" height="5" rx="2.5"/>
+    <rect x="960" y="345" width="58" height="5" rx="2.5"/>
+  </g>
+  <!-- HOUSE 1 -->
+  <g class="hgrp" id="h0" onclick="enterRoom(0)" filter="url(#fSh)">
+    <ellipse cx="140" cy="313" rx="94" ry="11" fill="rgba(0,0,0,0.14)"/>
+    <rect x="122" y="294" width="36" height="22" fill="#D7CCC8" rx="5"/>
+    <rect x="60" y="202" width="160" height="114" fill="url(#h1w)" rx="6"/>
+    <rect x="60" y="202" width="160" height="18" fill="white" opacity="0.12" rx="6"/>
+    <polygon points="44,205 236,205 140,122" fill="url(#h1r)"/>
+    <rect x="166" y="122" width="26" height="56" fill="#8D4E35" rx="3"/>
+    <rect x="160" y="114" width="38" height="13" fill="#7A3D28" rx="3"/>
+    <circle cx="175" cy="100" r="11" fill="#CCC" opacity="0.5"/>
+    <circle cx="181" cy="85" r="9" fill="#CCC" opacity="0.34"/>
+    <rect x="72" y="218" width="50" height="42" fill="url(#gWin)" rx="5"/>
+    <rect x="72" y="218" width="50" height="42" fill="none" stroke="white" stroke-width="2.5" rx="5"/>
+    <line x1="72" y1="239" x2="122" y2="239" stroke="white" stroke-width="2"/>
+    <line x1="97" y1="218" x2="97" y2="260" stroke="white" stroke-width="2"/>
+    <path d="M76,222 L92,222 L76,238 Z" fill="white" opacity="0.38"/>
+    <rect x="158" y="218" width="50" height="42" fill="url(#gWin)" rx="5"/>
+    <rect x="158" y="218" width="50" height="42" fill="none" stroke="white" stroke-width="2.5" rx="5"/>
+    <line x1="158" y1="239" x2="208" y2="239" stroke="white" stroke-width="2"/>
+    <line x1="183" y1="218" x2="183" y2="260" stroke="white" stroke-width="2"/>
+    <path d="M162,222 L178,222 L162,238 Z" fill="white" opacity="0.38"/>
+    <rect x="111" y="258" width="58" height="58" fill="#5D3A1A" rx="9 9 0 0"/>
+    <rect x="115" y="262" width="23" height="32" fill="#7B4F25" rx="3"/>
+    <rect x="142" y="262" width="23" height="32" fill="#7B4F25" rx="3"/>
+    <circle cx="162" cy="290" r="5.5" fill="#FFD54F"/>
+    <rect x="105" y="314" width="70" height="7" fill="#8D6E63" rx="3"/>
+    <rect x="59" y="254" width="46" height="14" fill="#8D6E63" rx="4"/>
+    <circle cx="68" cy="252" r="7.5" fill="#FF80AB"/>
+    <circle cx="82" cy="249" r="7.5" fill="#FF4081"/>
+    <circle cx="96" cy="252" r="7.5" fill="#FFAB40"/>
+    <text x="140" y="114" text-anchor="middle" font-size="13" fill="white" font-family="Nunito,sans-serif" font-weight="800">🏠 Klikk!</text>
+  </g>
+  <!-- Tree -->
+  <g>
+    <rect x="254" y="258" width="14" height="58" fill="#6D4C41" rx="5"/>
+    <ellipse cx="261" cy="242" rx="38" ry="28" fill="#2E7D32"/>
+    <ellipse cx="244" cy="256" rx="24" ry="19" fill="#388E3C"/>
+    <ellipse cx="278" cy="256" rx="24" ry="19" fill="#388E3C"/>
+    <ellipse cx="261" cy="228" rx="24" ry="17" fill="#43A047"/>
+    <ellipse cx="253" cy="232" rx="13" ry="8" fill="#66BB6A" opacity="0.45"/>
+  </g>
+  <!-- HOUSE 2 -->
+  <g class="hgrp" id="h1" onclick="enterRoom(1)" filter="url(#fSh)">
+    <ellipse cx="393" cy="313" rx="94" ry="11" fill="rgba(0,0,0,0.14)"/>
+    <rect x="375" y="294" width="36" height="22" fill="#D7CCC8" rx="5"/>
+    <rect x="317" y="173" width="164" height="142" fill="url(#h2w)" rx="8"/>
+    <rect x="317" y="173" width="164" height="20" fill="white" opacity="0.12" rx="8"/>
+    <rect x="308" y="164" width="180" height="18" fill="#6A1B9A" rx="7"/>
+    <rect x="332" y="146" width="16" height="22" fill="#558B2F" rx="4"/>
+    <circle cx="340" cy="140" r="15" fill="#7CB342"/>
+    <circle cx="334" cy="145" r="9" fill="#8BC34A"/>
+    <rect x="364" y="150" width="14" height="18" fill="#558B2F" rx="4"/>
+    <circle cx="371" cy="145" r="13" fill="#9CCC65"/>
+    <rect x="410" y="147" width="16" height="22" fill="#558B2F" rx="4"/>
+    <circle cx="418" cy="141" r="16" fill="#7CB342"/>
+    <rect x="442" y="150" width="14" height="20" fill="#558B2F" rx="4"/>
+    <circle cx="449" cy="145" r="12" fill="#8BC34A"/>
+    <rect x="327" y="193" width="64" height="68" fill="url(#gWin)" rx="7"/>
+    <rect x="327" y="193" width="64" height="68" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" rx="7"/>
+    <path d="M331,197 L353,197 L331,219 Z" fill="white" opacity="0.38"/>
+    <rect x="407" y="193" width="64" height="68" fill="url(#gWin)" rx="7"/>
+    <rect x="407" y="193" width="64" height="68" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" rx="7"/>
+    <path d="M411,197 L433,197 L411,219 Z" fill="white" opacity="0.38"/>
+    <rect x="362" y="255" width="62" height="60" fill="#4A148C" rx="6 6 0 0"/>
+    <circle cx="415" cy="286" r="6" fill="#CE93D8"/>
+    <rect x="366" y="259" width="24" height="34" fill="#38006B" rx="3"/>
+    <rect x="394" y="259" width="24" height="34" fill="#38006B" rx="3"/>
+    <rect x="357" y="313" width="72" height="7" fill="#9E9E9E" rx="3"/>
+    <g fill="#CE93D8">
+      <circle cx="325" cy="175" r="5.5"/><circle cx="346" cy="175" r="5.5"/>
+      <circle cx="367" cy="175" r="5.5"/><circle cx="388" cy="175" r="5.5"/>
+      <circle cx="409" cy="175" r="5.5"/><circle cx="430" cy="175" r="5.5"/>
+      <circle cx="451" cy="175" r="5.5"/><circle cx="480" cy="175" r="5.5"/>
+    </g>
+    <text x="393" y="137" text-anchor="middle" font-size="13" fill="#6A1B9A" font-family="Nunito,sans-serif" font-weight="800">🟣 Klikk!</text>
+  </g>
+  <!-- HOUSE 3 -->
+  <g class="hgrp" id="h2" onclick="enterRoom(2)" filter="url(#fSh)">
+    <ellipse cx="572" cy="313" rx="72" ry="11" fill="rgba(0,0,0,0.14)"/>
+    <rect x="553" y="295" width="38" height="20" fill="#D7CCC8" rx="5"/>
+    <rect x="537" y="173" width="70" height="142" fill="url(#h3w)" rx="6"/>
+    <rect x="537" y="173" width="70" height="20" fill="white" opacity="0.14" rx="6"/>
+    <polygon points="522,176 622,176 572,98" fill="url(#h3r)"/>
+    <polygon points="572,98 522,176 572,176" fill="rgba(0,0,0,0.09)"/>
+    <rect x="569" y="96" width="3" height="32" fill="#8D4035"/>
+    <polygon points="572,96 600,109 572,122" fill="#FF1744"/>
+    <circle cx="572" cy="210" r="21" fill="url(#gWin)"/>
+    <circle cx="572" cy="210" r="21" fill="none" stroke="white" stroke-width="2.5"/>
+    <circle cx="572" cy="210" r="14" fill="#42A5F5" opacity="0.35"/>
+    <circle cx="564" cy="203" r="7" fill="white" opacity="0.42"/>
+    <circle cx="572" cy="256" r="21" fill="url(#gWin)"/>
+    <circle cx="572" cy="256" r="21" fill="none" stroke="white" stroke-width="2.5"/>
+    <circle cx="572" cy="256" r="14" fill="#42A5F5" opacity="0.35"/>
+    <circle cx="564" cy="249" r="7" fill="white" opacity="0.42"/>
+    <rect x="552" y="271" width="40" height="44" fill="#E65100" rx="20 20 0 0"/>
+    <path d="M556,275 L562,275 L556,285 Z" fill="white" opacity="0.28"/>
+    <circle cx="586" cy="295" r="5" fill="#FDD835"/>
+    <rect x="547" y="313" width="50" height="7" fill="#9E9E9E" rx="3"/>
+    <text x="549" y="208" font-size="14" fill="#FF6F00" opacity="0.65">★</text>
+    <text x="549" y="254" font-size="14" fill="#FF6F00" opacity="0.65">★</text>
+    <text x="572" y="90" text-anchor="middle" font-size="13" fill="#E65100" font-family="Nunito,sans-serif" font-weight="800">🟡 Klikk!</text>
+  </g>
+  <!-- Tree 2 -->
+  <g>
+    <rect x="657" y="264" width="14" height="50" fill="#6D4C41" rx="5"/>
+    <ellipse cx="664" cy="248" rx="34" ry="25" fill="#2E7D32"/>
+    <ellipse cx="648" cy="262" rx="22" ry="18" fill="#388E3C"/>
+    <ellipse cx="680" cy="262" rx="22" ry="18" fill="#388E3C"/>
+    <ellipse cx="658" cy="240" rx="16" ry="11" fill="#66BB6A" opacity="0.45"/>
+  </g>
+  <!-- HOUSE 4 -->
+  <g class="hgrp" id="h3" onclick="enterRoom(3)" filter="url(#fSh)">
+    <ellipse cx="778" cy="313" rx="98" ry="11" fill="rgba(0,0,0,0.14)"/>
+    <rect x="760" y="295" width="36" height="20" fill="#D7CCC8" rx="5"/>
+    <rect x="699" y="198" width="164" height="117" fill="url(#h4w)" rx="7"/>
+    <rect x="699" y="198" width="164" height="20" fill="white" opacity="0.12" rx="7"/>
+    <rect x="699" y="160" width="76" height="48" fill="#F06292" rx="7"/>
+    <rect x="699" y="160" width="76" height="16" fill="white" opacity="0.1" rx="7"/>
+    <polygon points="692,200 870,200 781,136" fill="#C2185B"/>
+    <polygon points="781,136 692,200 781,200" fill="rgba(0,0,0,0.08)"/>
+    <polygon points="692,164 781,164 736,116" fill="#E91E63"/>
+    <polygon points="736,116 692,164 736,164" fill="rgba(0,0,0,0.08)"/>
+    <path d="M734,226 C734,215 745,209 752,216 C759,209 769,215 769,226 C769,241 752,252 752,252 C752,252 734,241 734,226Z" fill="url(#gWin)"/>
+    <path d="M740,226 C740,219 747,216 750,220" fill="none" stroke="white" stroke-width="1.8" opacity="0.5"/>
+    <rect x="789" y="216" width="48" height="42" fill="url(#gWin)" rx="5"/>
+    <rect x="789" y="216" width="48" height="42" fill="none" stroke="white" stroke-width="2.5" rx="5"/>
+    <line x1="813" y1="216" x2="813" y2="258" stroke="white" stroke-width="2"/>
+    <line x1="789" y1="237" x2="837" y2="237" stroke="white" stroke-width="2"/>
+    <path d="M793,220 L809,220 L793,236 Z" fill="white" opacity="0.38"/>
+    <rect x="712" y="170" width="42" height="28" fill="url(#gWin)" rx="4"/>
+    <path d="M716,174 L728,174 L716,186 Z" fill="white" opacity="0.38"/>
+    <rect x="753" y="253" width="52" height="62" fill="#880E4F" rx="26 26 0 0"/>
+    <path d="M757,257 L766,257 L757,270 Z" fill="white" opacity="0.28"/>
+    <circle cx="797" cy="287" r="5.5" fill="#F8BBD9"/>
+    <rect x="748" y="313" width="62" height="7" fill="#9E9E9E" rx="3"/>
+    <text x="702" y="230" font-size="19">🌸</text>
+    <text x="847" y="230" font-size="19">🌸</text>
+    <text x="841" y="268" font-size="15">🌷</text>
+    <text x="779" y="128" text-anchor="middle" font-size="13" fill="#E91E63" font-family="Nunito,sans-serif" font-weight="800">💗 Klikk!</text>
+  </g>
+  <!-- HOUSE 5 -->
+  <g class="hgrp" id="h4" onclick="enterRoom(4)" filter="url(#fSh)">
+    <ellipse cx="942" cy="313" rx="86" ry="11" fill="rgba(0,0,0,0.14)"/>
+    <rect x="924" y="295" width="36" height="20" fill="#D7CCC8" rx="5"/>
+    <rect x="887" y="218" width="120" height="97" fill="url(#h5w)" rx="8"/>
+    <rect x="887" y="218" width="120" height="20" fill="white" opacity="0.12" rx="8"/>
+    <ellipse cx="947" cy="220" rx="74" ry="47" fill="#00695C"/>
+    <ellipse cx="947" cy="209" rx="65" ry="39" fill="#00ACC1"/>
+    <ellipse cx="926" cy="189" rx="26" ry="15" fill="white" opacity="0.18"/>
+    <rect x="944" y="152" width="6" height="34" fill="#FFD54F"/>
+    <circle cx="947" cy="175" r="12" fill="#FFD54F"/>
+    <polygon points="940,162 954,162 947,146" fill="#FFC107"/>
+    <rect x="894" y="238" width="42" height="48" fill="url(#gWin)" rx="21 21 0 0"/>
+    <rect x="894" y="238" width="42" height="48" fill="none" stroke="white" stroke-width="2" rx="21 21 0 0"/>
+    <path d="M898,242 L909,242 L898,255 Z" fill="white" opacity="0.38"/>
+    <rect x="950" y="238" width="42" height="48" fill="url(#gWin)" rx="21 21 0 0"/>
+    <rect x="950" y="238" width="42" height="48" fill="none" stroke="white" stroke-width="2" rx="21 21 0 0"/>
+    <path d="M954,242 L965,242 L954,255 Z" fill="white" opacity="0.38"/>
+    <rect x="921" y="260" width="52" height="55" fill="#004D40" rx="26 26 0 0"/>
+    <path d="M925,264 L936,264 L925,278 Z" fill="white" opacity="0.24"/>
+    <circle cx="964" cy="290" r="6.5" fill="#FFD54F"/>
+    <rect x="916" y="313" width="62" height="7" fill="#9E9E9E" rx="3"/>
+    <text x="890" y="238" font-size="15" fill="#FFD54F">★</text>
+    <text x="988" y="238" font-size="15" fill="#FFD54F">★</text>
+    <text x="930" y="218" font-size="12" fill="#E0F7FA">✦</text>
+    <text x="951" y="218" font-size="12" fill="#E0F7FA">✦</text>
+    <text x="942" y="142" text-anchor="middle" font-size="13" fill="#006064" font-family="Nunito,sans-serif" font-weight="800">✨ Klikk!</text>
+  </g>
+  <!-- Flowers on ground -->
+  <circle cx="24" cy="302" r="8" fill="#FF80AB"/>
+  <rect x="21" y="302" width="6" height="12" fill="#388E3C" rx="2"/>
+  <circle cx="298" cy="303" r="8" fill="#FF4081"/>
+  <rect x="295" y="303" width="6" height="11" fill="#388E3C" rx="2"/>
+  <circle cx="498" cy="304" r="7" fill="#FFEB3B"/>
+  <rect x="495" y="304" width="6" height="10" fill="#388E3C" rx="2"/>
+  <circle cx="690" cy="302" r="8" fill="#CE93D8"/>
+  <rect x="687" y="302" width="6" height="12" fill="#388E3C" rx="2"/>
+  <circle cx="876" cy="302" r="7" fill="#80DEEA"/>
+  <rect x="873" y="302" width="6" height="10" fill="#388E3C" rx="2"/>
+  <text x="525" y="422" text-anchor="middle" font-size="15" fill="rgba(255,255,255,0.82)" font-family="Nunito,sans-serif" font-weight="700">👆 Klikk på et hus for å gå inn!</text>
+</svg>
