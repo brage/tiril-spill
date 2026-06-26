@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiril-Verden ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', cursive;
+  background: #FCE4EC;
+  min-height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+.screen { display: none; width: 100vw; height: 100vh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* SELECT */
+#screen-select {
+  align-items: center; justify-content: center;
+  background: linear-gradient(180deg,#1565C0 0%,#42A5F5 30%,#B3E5FC 55%,#81C784 55%,#2E7D32 100%);
+  overflow: hidden; position: relative;
+}
+.sel-title {
+  font-size: clamp(2.4rem,5vw,4.2rem); font-weight: 900;
+  color: #fff;
+  text-shadow: 4px 4px 0 #E91E63, -2px -2px 0 #C2185B;
+  margin-bottom: 0.2rem; position: relative; z-index:2;
+  animation: tf 2.4s ease-in-out infinite alternate;
+  letter-spacing: 3px;
+}
+@keyframes tf { from{transform:translateY(0) rotate(-1.5deg)} to{transform:translateY(-18px) rotate(1.5deg)} }
+.sel-sub {
+  font-size: clamp(1rem,2vw,1.5rem); font-weight: 800; color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3); margin-bottom: 3rem; position:relative;z-index:2;
+}
+.cloud { position:absolute; border-radius:50%; background:rgba(255,255,255,0.9); filter:blur(2px); }
+.c1{width:120px;height:50px;top:60px;animation:cd 22s linear infinite;}
+.c2{width:80px;height:34px;top:34px;animation:cd 30s linear infinite;animation-delay:-11s;}
+.c3{width:150px;height:58px;top:98px;animation:cd 38s linear infinite;animation-delay:-21s;}
+@keyframes cd{from{transform:translateX(-220px)}to{transform:translateX(110vw)}}
+.doll-row { display:flex; gap:clamp(1.8rem,4.5vw,4rem); position:relative;z-index:2; }
+.doll-card { display:flex;flex-direction:column;align-items:center; cursor:pointer;
+  transition:transform 0.25s cubic-bezier(.34,1.56,.64,1);
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,0.28)); }
+.doll-card:hover { transform:scale(1.13) translateY(-14px); }
+.doll-card:active { transform:scale(1.05); }
+.doll-card svg { width:clamp(120px,14vw,180px); height:auto; }
+.doll-lbl {
+  margin-top:0.85rem; font-size:clamp(1rem,2vw,1.4rem); font-weight:900; color:#fff;
+  background:linear-gradient(135deg,#E91E63,#FF4081);
+  padding:0.3rem 1.6rem; border-radius:26px;
+  box-shadow:0 4px 0 #880E4F,0 6px 18px rgba(233,30,99,0.45);
+  letter-spacing:1px;
+}
+
+/* GAME HEADER */
+.g-hdr {
+  background:linear-gradient(90deg,#E91E63,#9C27B0);
+  padding:0.5rem 1.2rem; display:flex;align-items:center;gap:1rem;
+  box-shadow:0 4px 18px rgba(0,0,0,0.28); flex-shrink:0;
+}
+.g-ttl { font-size:clamp(1rem,2.2vw,1.5rem);font-weight:900;color:#fff;flex:1;letter-spacing:1px; }
+.obtn {
+  background:rgba(255,255,255,0.94);color:#E91E63;border:none;border-radius:22px;
+  padding:0.32rem 1.1rem;font-family:inherit;font-size:clamp(0.75rem,1.3vw,0.95rem);font-weight:800;
+  cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,0.12);
+  transition:transform 0.1s,filter 0.1s;
+}
+.obtn:hover{filter:brightness(1.07);transform:translateY(-1px);}
+.obtn:active{transform:translateY(1px);}
+
+/* NEIGHBORHOOD */
+#screen-neighborhood { background:#B3E5FC; }
+.g-main { flex:1;display:flex;overflow:hidden;min-height:0; }
+.av-panel {
+  width:clamp(145px,16vw,195px);
+  background:linear-gradient(180deg,rgba(255,255,255,0.97),rgba(248,220,255,0.97));
+  border-right:3px solid #E91E63;
+  display:flex;flex-direction:column;align-items:center;
+  padding:0.9rem 0.4rem 0.4rem; gap:0.45rem; flex-shrink:0;
+  box-shadow:3px 0 18px rgba(233,30,99,0.12);
+}
+.av-name {
+  font-size:clamp(0.9rem,1.6vw,1.1rem);font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#9C27B0,#E91E63);
+  padding:0.2rem 1rem;border-radius:14px;box-shadow:0 2px 0 #4A148C;
+}
+.av-panel svg { width:100%;max-width:150px;height:auto; }
+.nb-scene { flex:1;position:relative;overflow:hidden; }
+.nb-scene > svg { width:100%;height:100%; }
+.hgrp { cursor:pointer;transition:filter 0.2s; }
+.hgrp:hover { filter:brightness(1.07) drop-shadow(0 0 12px rgba(255,220,50,0.55)); }
+@keyframes hglow{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 24px #FFD700) brightness(1.1)}}
+.hglow-on{animation:hglow 0.55s ease-in-out 2;}
+
+/* DRESS-UP */
+.du-panel {
+  background:linear-gradient(180deg,rgba(255,255,255,0.99),rgba(252,238,255,0.99));
+  border-top:3px solid #E91E63;padding:0.55rem 1rem 0.5rem;flex-shrink:0;
+  box-shadow:0 -3px 16px rgba(0,0,0,0.07);
+}
+.cat-tabs { display:flex;gap:0.42rem;margin-bottom:0.55rem;flex-wrap:wrap; }
+.cat {
+  padding:0.28rem 0.8rem;border:2.5px solid #E91E63;background:#fff;
+  border-radius:18px;cursor:pointer;font-family:inherit;
+  font-size:clamp(0.68rem,1.2vw,0.9rem);font-weight:800;transition:all 0.15s;
+}
+.cat.on { background:linear-gradient(135deg,#E91E63,#FF4081);color:#fff;border-color:#C2185B;
+  box-shadow:0 3px 10px rgba(233,30,99,0.35); }
+.cat:hover:not(.on){background:#FFE0EE;}
+.item-row{display:flex;gap:0.45rem;flex-wrap:wrap;min-height:58px;align-items:center;}
+.ibtn {
+  width:56px;height:56px;border:3px solid #e0d0f0;background:#fff;
+  border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;transition:all 0.18s cubic-bezier(.34,1.56,.64,1);
+  font-family:inherit;overflow:hidden;padding:2px;position:relative;
+}
+.ibtn:hover{border-color:#E91E63;transform:scale(1.15);box-shadow:0 4px 14px rgba(233,30,99,0.28);}
+.ibtn.sel{border-color:#9C27B0;background:linear-gradient(135deg,#F3E5F5,#E8D0FF);
+  box-shadow:0 0 0 2.5px #9C27B0,0 4px 14px rgba(156,39,176,0.32);}
+@keyframes sparkle{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+.ibtn.sparkle-anim{animation:sparkle 0.3s ease-out;}
+
+/* ROOM */
+#screen-room{background:#0a0015;}
+.r-hdr {
+  background:rgba(255,255,255,0.06);padding:0.5rem 1.2rem;
+  display:flex;align-items:center;gap:1rem;
+  border-bottom:2px solid rgba(255,255,255,0.07);flex-shrink:0;
+}
+.r-ttl{font-size:clamp(1rem,2.2vw,1.5rem);font-weight:900;color:#fff;flex:1;}
+.lbtn {
+  background:linear-gradient(135deg,#E91E63,#FF4081);color:#fff;
+  border:none;border-radius:22px;padding:0.42rem 1.35rem;
+  font-family:inherit;font-size:clamp(0.8rem,1.4vw,1rem);font-weight:800;
+  cursor:pointer;box-shadow:0 3px 0 #880E4F;transition:filter 0.15s,transform 0.1s;
+}
+.lbtn:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.lbtn:active{transform:translateY(1px);}
+.r-main{flex:1;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:hidden;}
+.r-main svg{max-width:100%;max-height:100%;border-radius:22px;box-shadow:0 18px 65px rgba(0,0,0,0.7);}
+
+.screen-pop{animation:spop 0.3s cubic-bezier(.34,1.4,.64,1);}
+@keyframes spop{from{transform:scale(0.93);opacity:0.3}to{transform:scale(1);opacity:1}}
+
+.nc{animation:nc 26s linear infinite;}
+.nc:nth-child(2){animation-duration:34s;animation-delay:-10s;}
+.nc:nth-child(3){animation-duration:44s;animation-delay:-22s;}
+@keyframes nc{from{transform:translateX(-260px)}to{transform:translateX(1120px)}}
+</style>
+</head>
+<body>
+
+<!-- SELECT -->
+<div id="screen-select" class="screen active">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="sel-title">✨ Tiril-Verden ✨</div>
+  <div class="sel-sub">Hvem vil du leke med?</div>
+  <div class="doll-row">
+    <div class="doll-card" onclick="pickDoll(0)">
+      <svg viewBox="0 0 150 215" id="sd0"></svg>
+      <div class="doll-lbl">Tiril</div>
+    </div>
+    <div class="doll-card" onclick="pickDoll(1)">
+      <svg viewBox="0 0 150 215" id="sd1"></svg>
+      <div class="doll-lbl">Maja</div>
+    </div>
+    <div class="doll-card" onclick="pickDoll(2)">
+      <svg viewBox="0 0 150 215" id="sd2"></svg>
+      <div class="doll-lbl">Nora</div>
+    </div>
+  </div>
+</div>
+
+<!-- NEIGHBORHOOD -->
+<div id="screen-neighborhood" class="screen">
+  <div class="g-hdr">
+    <div class="g-ttl">✨ Tiril-Verden</div>
+    <button class="obtn" onclick="goSelect()">← Bytt dukke</button>
+  </div>
+  <div class="g-main">
+    <div class="av-panel">
+      <div class="av-name" id="av-name">Tiril</div>
+      <svg viewBox="0 0 150 215" id="main-av"></svg>
+    </div>
+    <div class="nb-scene">
+      <svg id="nb-svg" viewBox="0 0 1050 430" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1565C0"/>
+            <stop offset="38%" stop-color="#42A5F5"/>
+            <stop offset="100%" stop-color="#B3E5FC"/>
+          </linearGradient>
+          <linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#81C784"/><stop offset="100%" stop-color="#2E7D32"/>
+          </linearGradient>
+          <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#A5D6A7"/><stop offset="100%" stop-color="#66BB6A"/>
+          </linearGradient>
+          <linearGradient id="gRoad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#78909C"/><stop offset="100%" stop-color="#546E7A"/>
+          </linearGradient>
+          <radialGradient id="gSun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF9C4"/>
+            <stop offset="55%" stop-color="#FFD740"/>
+            <stop offset="100%" stop-color="#FFD740" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="h1w" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EF5350"/><stop offset="100%" stop-color="#B71C1C"/>
+          </linearGradient>
+          <linearGradient id="h1r" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C62828"/><stop offset="100%" stop-color="#7F0000"/>
+          </linearGradient>
+          <linearGradient id="h2w" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#AB47BC"/><stop offset="100%" stop-color="#4A148C"/>
+          </linearGradient>
+          <linearGradient id="h3w" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF176"/><stop offset="100%" stop-color="#F9A825"/>
+          </linearGradient>
+          <linearGradient id="h3r" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF8F00"/><stop offset="100%" stop-color="#E65100"/>
+          </linearGradient>
+          <linearGradient id="h4w" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F48FB1"/><stop offset="100%" stop-color="#C2185B"/>
+          </linearGradient>
+          <linearGradient id="h5w" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#26C6DA"/><stop offset="100%" stop-color="#00695C"/>
+          </linearGradient>
+          <linearGradient id="gWin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E3F2FD"/><stop offset="100%" stop-color="#81D4FA"/>
+          </linearGradient>
+          <filter id="fSh" x="-12%" y="-12%" width="124%" height="148%">
+            <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="rgba(0,0,0,0.22)"/>
+          </filter>
+        </defs>
+        <rect width="1050" height="430" fill="url(#gSky)"/>
+        <!-- Sun -->
+        <circle cx="920" cy="62" r="70" fill="url(#gSun)" opacity="0.5"/>
+        <circle cx="920" cy="62" r="40" fill="#FFD740"/>
+        <circle cx="920" cy="62" r="32" fill="#FFCA28"/>
+        <circle cx="907" cy="50" r="12" fill="#FFF9C4" opacity="0.3"/>
+        <g stroke="#FFD740" stroke-width="4" stroke-linecap="round" opacity="0.55">
+          <line x1="920" y1="8" x2="920" y2="-2"/><line x1="958" y1="24" x2="966" y2="14"/>
+          <line x1="974" y1="62" x2="986" y2="62"/><line x1="958" y1="100" x2="966" y2="110"/>
+          <line x1="920" y1="116" x2="920" y2="128"/><line x1="882" y1="100" x2="874" y2="110"/>
+          <line x1="866" y1="62" x2="854" y2="62"/><line x1="882" y1="24" x2="874" y2="14"/>
+        </g>
+        <!-- Clouds -->
+        <g class="nc">
+          <ellipse cx="130" cy="60" rx="68" ry="30" fill="white" opacity="0.92"/>
+          <ellipse cx="100" cy="72" rx="44" ry="26" fill="white" opacity="0.92"/>
+          <ellipse cx="172" cy="72" rx="42" ry="24" fill="white" opacity="0.92"/>
+        </g>
+        <g class="nc">
+          <ellipse cx="490" cy="46" rx="58" ry="26" fill="white" opacity="0.88"/>
+          <ellipse cx="460" cy="58" rx="38" ry="22" fill="white" opacity="0.88"/>
+          <ellipse cx="526" cy="57" rx="36" ry="20" fill="white" opacity="0.88"/>
+        </g>
+        <g class="nc">
+          <ellipse cx="720" cy="78" rx="50" ry="23" fill="white" opacity="0.82"/>
+          <ellipse cx="694" cy="90" rx="34" ry="19" fill="white" opacity="0.82"/>
+          <ellipse cx="750" cy="89" rx="32" ry="17" fill="white" opacity="0.82"/>
+        </g>
+        <!-- Hills -->
+        <ellipse cx="200" cy="314" rx="270" ry="62" fill="url(#gHill)" opacity="0.48"/>
+        <ellipse cx="600" cy="320" rx="310" ry="56" fill="url(#gHill)" opacity="0.4"/>
+        <ellipse cx="1000" cy="318" rx="230" ry="52" fill="url(#gHill)" opacity="0.44"/>
+        <rect y="304" width="1050" height="126" fill="url(#gGrass)"/>
+        <rect y="304" width="1050" height="20" fill="#A5D6A7" opacity="0.55"/>
+        <rect y="314" width="1050" height="18" fill="#ECEFF1"/>
+        <rect y="319" width="1050" height="2.5" fill="#CFD8DC" opacity="0.7"/>
+        <rect y="332" width="1050" height="32" fill="url(#gRoad)"/>
+        <g fill="#FFFDE7">
+          <rect x="0" y="345" width="58" height="5" rx="2.5"/>
+          <rect x="120" y="345" width="58" height="5" rx="2.5"/>
+          <rect x="240" y="345" width="58" height="5" rx="2.5"/>
+          <rect x="360" y="345" width="58" height="5" rx="2.5"/>
+          <rect x="480" y="345" width="58" height="5" rx="2.5"/>
+          <rect x="600" y="345" width="58" height="5" rx="2.5"/>
+          <rect x="720" y="345" width="58" height="5" rx="2.5"/>
+          <rect x="840" y="345" width="58" height="5" rx="2.5"/>
+          <rect x="960" y="345" width="58" height="5" rx="2.5"/>
+        </g>
+        <!-- HOUSE 1 -->
+        <g class="hgrp" id="h0" onclick="enterRoom(0)" filter="url(#fSh)">
+          <ellipse cx="140" cy="313" rx="94" ry="11" fill="rgba(0,0,0,0.14)"/>
+          <rect x="122" y="294" width="36" height="22" fill="#D7CCC8" rx="5"/>
+          <rect x="60" y="202" width="160" height="114" fill="url(#h1w)" rx="6"/>
+          <rect x="60" y="202" width="160" height="18" fill="white" opacity="0.12" rx="6"/>
+          <polygon points="44,205 236,205 140,122" fill="url(#h1r)"/>
+          <rect x="166" y="122" width="26" height="56" fill="#8D4E35" rx="3"/>
+          <rect x="160" y="114" width="38" height="13" fill="#7A3D28" rx="3"/>
+          <circle cx="175" cy="100" r="11" fill="#CCC" opacity="0.5"/>
+          <circle cx="181" cy="85" r="9" fill="#CCC" opacity="0.34"/>
+          <rect x="72" y="218" width="50" height="42" fill="url(#gWin)" rx="5"/>
+          <rect x="72" y="218" width="50" height="42" fill="none" stroke="white" stroke-width="2.5" rx="5"/>
+          <line x1="72" y1="239" x2="122" y2="239" stroke="white" stroke-width="2"/>
+          <line x1="97" y1="218" x2="97" y2="260" stroke="white" stroke-width="2"/>
+          <path d="M76,222 L92,222 L76,238 Z" fill="white" opacity="0.38"/>
+          <rect x="158" y="218" width="50" height="42" fill="url(#gWin)" rx="5"/>
+          <rect x="158" y="218" width="50" height="42" fill="none" stroke="white" stroke-width="2.5" rx="5"/>
+          <line x1="158" y1="239" x2="208" y2="239" stroke="white" stroke-width="2"/>
+          <line x1="183" y1="218" x2="183" y2="260" stroke="white" stroke-width="2"/>
+          <path d="M162,222 L178,222 L162,238 Z" fill="white" opacity="0.38"/>
+          <rect x="111" y="258" width="58" height="58" fill="#5D3A1A" rx="9 9 0 0"/>
+          <rect x="115" y="262" width="23" height="32" fill="#7B4F25" rx="3"/>
+          <rect x="142" y="262" width="23" height="32" fill="#7B4F25" rx="3"/>
+          <circle cx="162" cy="290" r="5.5" fill="#FFD54F"/>
+          <rect x="105" y="314" width="70" height="7" fill="#8D6E63" rx="3"/>
+          <rect x="59" y="254" width="46" height="14" fill="#8D6E63" rx="4"/>
+          <circle cx="68" cy="252" r="7.5" fill="#FF80AB"/>
+          <circle cx="82" cy="249" r="7.5" fill="#FF4081"/>
+          <circle cx="96" cy="252" r="7.5" fill="#FFAB40"/>
+          <text x="140" y="114" text-anchor="middle" font-size="13" fill="white" font-family="Nunito,sans-serif" font-weight="800">🏠 Klikk!</text>
+        </g>
+        <!-- Tree -->
+        <g>
+          <rect x="254" y="258" width="14" height="58" fill="#6D4C41" rx="5"/>
+          <ellipse cx="261" cy="242" rx="38" ry="28" fill="#2E7D32"/>
+          <ellipse cx="244" cy="256" rx="24" ry="19" fill="#388E3C"/>
+          <ellipse cx="278" cy="256" rx="24" ry="19" fill="#388E3C"/>
+          <ellipse cx="261" cy="228" rx="24" ry="17" fill="#43A047"/>
+          <ellipse cx="253" cy="232" rx="13" ry="8" fill="#66BB6A" opacity="0.45"/>
+        </g>
+        <!-- HOUSE 2 -->
+        <g class="hgrp" id="h1" onclick="enterRoom(1)" filter="url(#fSh)">
+          <ellipse cx="393" cy="313" rx="94" ry="11" fill="rgba(0,0,0,0.14)"/>
+          <rect x="375" y="294" width="36" height="22" fill="#D7CCC8" rx="5"/>
+          <rect x="317" y="173" width="164" height="142" fill="url(#h2w)" rx="8"/>
+          <rect x="317" y="173" width="164" height="20" fill="white" opacity="0.12" rx="8"/>
+          <rect x="308" y="164" width="180" height="18" fill="#6A1B9A" rx="7"/>
+          <rect x="332" y="146" width="16" height="22" fill="#558B2F" rx="4"/>
+          <circle cx="340" cy="140" r="15" fill="#7CB342"/>
+          <circle cx="334" cy="145" r="9" fill="#8BC34A"/>
+          <rect x="364" y="150" width="14" height="18" fill="#558B2F" rx="4"/>
+          <circle cx="371" cy="145" r="13" fill="#9CCC65"/>
+          <rect x="410" y="147" width="16" height="22" fill="#558B2F" rx="4"/>
+          <circle cx="418" cy="141" r="16" fill="#7CB342"/>
+          <rect x="442" y="150" width="14" height="20" fill="#558B2F" rx="4"/>
+          <circle cx="449" cy="145" r="12" fill="#8BC34A"/>
+          <rect x="327" y="193" width="64" height="68" fill="url(#gWin)" rx="7"/>
+          <rect x="327" y="193" width="64" height="68" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" rx="7"/>
+          <path d="M331,197 L353,197 L331,219 Z" fill="white" opacity="0.38"/>
+          <rect x="407" y="193" width="64" height="68" fill="url(#gWin)" rx="7"/>
+          <rect x="407" y="193" width="64" height="68" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" rx="7"/>
+          <path d="M411,197 L433,197 L411,219 Z" fill="white" opacity="0.38"/>
+          <rect x="362" y="255" width="62" height="60" fill="#4A148C" rx="6 6 0 0"/>
+          <circle cx="415" cy="286" r="6" fill="#CE93D8"/>
+          <rect x="366" y="259" width="24" height="34" fill="#38006B" rx="3"/>
+          <rect x="394" y="259" width="24" height="34" fill="#38006B" rx="3"/>
+          <rect x="357" y="313" width="72" height="7" fill="#9E9E9E" rx="3"/>
+          <g fill="#CE93D8">
+            <circle cx="325" cy="175" r="5.5"/><circle cx="346" cy="175" r="5.5"/>
+            <circle cx="367" cy="175" r="5.5"/><circle cx="388" cy="175" r="5.5"/>
+            <circle cx="409" cy="175" r="5.5"/><circle cx="430" cy="175" r="5.5"/>
+            <circle cx="451" cy="175" r="5.5"/><circle cx="480" cy="175" r="5.5"/>
+          </g>
+          <text x="393" y="137" text-anchor="middle" font-size="13" fill="#6A1B9A" font-family="Nunito,sans-serif" font-weight="800">🟣 Klikk!</text>
+        </g>
+        <!-- HOUSE 3 -->
+        <g class="hgrp" id="h2" onclick="enterRoom(2)" filter="url(#fSh)">
+          <ellipse cx="572" cy="313" rx="72" ry="11" fill="rgba(0,0,0,0.14)"/>
+          <rect x="553" y="295" width="38" height="20" fill="#D7CCC8" rx="5"/>
+          <rect x="537" y="173" width="70" height="142" fill="url(#h3w)" rx="6"/>
+          <rect x="537" y="173" width="70" height="20" fill="white" opacity="0.14" rx="6"/>
+          <polygon points="522,176 622,176 572,98" fill="url(#h3r)"/>
+          <polygon points="572,98 522,176 572,176" fill="rgba(0,0,0,0.09)"/>
+          <rect x="569" y="96" width="3" height="32" fill="#8D4035"/>
+          <polygon points="572,96 600,109 572,122" fill="#FF1744"/>
+          <circle cx="572" cy="210" r="21" fill="url(#gWin)"/>
+          <circle cx="572" cy="210" r="21" fill="none" stroke="white" stroke-width="2.5"/>
+          <circle cx="572" cy="210" r="14" fill="#42A5F5" opacity="0.35"/>
+          <circle cx="564" cy="203" r="7" fill="white" opacity="0.42"/>
+          <circle cx="572" cy="256" r="21" fill="url(#gWin)"/>
+          <circle cx="572" cy="256" r="21" fill="none" stroke="white" stroke-width="2.5"/>
+          <circle cx="572" cy="256" r="14" fill="#42A5F5" opacity="0.35"/>
+          <circle cx="564" cy="249" r="7" fill="white" opacity="0.42"/>
+          <rect x="552" y="271" width="40" height="44" fill="#E65100" rx="20 20 0 0"/>
+          <path d="M556,275 L562,275 L556,285 Z" fill="white" opacity="0.28"/>
+          <circle cx="586" cy="295" r="5" fill="#FDD835"/>
+          <rect x="547" y="313" width="50" height="7" fill="#9E9E9E" rx="3"/>
+          <text x="549" y="208" font-size="14" fill="#FF6F00" opacity="0.65">★</text>
+          <text x="549" y="254" font-size="14" fill="#FF6F00" opacity="0.65">★</text>
+          <text x="572" y="90" text-anchor="middle" font-size="13" fill="#E65100" font-family="Nunito,sans-serif" font-weight="800">🟡 Klikk!</text>
+        </g>
+        <!-- Tree 2 -->
+        <g>
+          <rect x="657" y="264" width="14" height="50" fill="#6D4C41" rx="5"/>
+          <ellipse cx="664" cy="248" rx="34" ry="25" fill="#2E7D32"/>
+          <ellipse cx="648" cy="262" rx="22" ry="18" fill="#388E3C"/>
+          <ellipse cx="680" cy="262" rx="22" ry="18" fill="#388E3C"/>
+          <ellipse cx="658" cy="240" rx="16" ry="11" fill="#66BB6A" opacity="0.45"/>
+        </g>
+        <!-- HOUSE 4 -->
+        <g class="hgrp" id="h3" onclick="enterRoom(3)" filter="url(#fSh)">
+          <ellipse cx="778" cy="313" rx="98" ry="11" fill="rgba(0,0,0,0.14)"/>
+          <rect x="760" y="295" width="36" height="20" fill="#D7CCC8" rx="5"/>
+          <rect x="699" y="198" width="164" height="117" fill="url(#h4w)" rx="7"/>
+          <rect x="699" y="198" width="164" height="20" fill="white" opacity="0.12" rx="7"/>
+          <rect x="699" y="160" width="76" height="48" fill="#F06292" rx="7"/>
+          <rect x="699" y="160" width="76" height="16" fill="white" opacity="0.1" rx="7"/>
+          <polygon points="692,200 870,200 781,136" fill="#C2185B"/>
+          <polygon points="781,136 692,200 781,200" fill="rgba(0,0,0,0.08)"/>
+          <polygon points="692,164 781,164 736,116" fill="#E91E63"/>
+          <polygon points="736,116 692,164 736,164" fill="rgba(0,0,0,0.08)"/>
+          <path d="M734,226 C734,215 745,209 752,216 C759,209 769,215 769,226 C769,241 752,252 752,252 C752,252 734,241 734,226Z" fill="url(#gWin)"/>
+          <path d="M740,226 C740,219 747,216 750,220" fill="none" stroke="white" stroke-width="1.8" opacity="0.5"/>
+          <rect x="789" y="216" width="48" height="42" fill="url(#gWin)" rx="5"/>
+          <rect x="789" y="216" width="48" height="42" fill="none" stroke="white" stroke-width="2.5" rx="5"/>
+          <line x1="813" y1="216" x2="813" y2="258" stroke="white" stroke-width="2"/>
+          <line x1="789" y1="237" x2="837" y2="237" stroke="white" stroke-width="2"/>
+          <path d="M793,220 L809,220 L793,236 Z" fill="white" opacity="0.38"/>
+          <rect x="712" y="170" width="42" height="28" fill="url(#gWin)" rx="4"/>
+          <path d="M716,174 L728,174 L716,186 Z" fill="white" opacity="0.38"/>
+          <rect x="753" y="253" width="52" height="62" fill="#880E4F" rx="26 26 0 0"/>
+          <path d="M757,257 L766,257 L757,270 Z" fill="white" opacity="0.28"/>
+          <circle cx="797" cy="287" r="5.5" fill="#F8BBD9"/>
+          <rect x="748" y="313" width="62" height="7" fill="#9E9E9E" rx="3"/>
+          <text x="702" y="230" font-size="19">🌸</text>
+          <text x="847" y="230" font-size="19">🌸</text>
+          <text x="841" y="268" font-size="15">🌷</text>
+          <text x="779" y="128" text-anchor="middle" font-size="13" fill="#E91E63" font-family="Nunito,sans-serif" font-weight="800">💗 Klikk!</text>
+        </g>
+        <!-- HOUSE 5 -->
+        <g class="hgrp" id="h4" onclick="enterRoom(4)" filter="url(#fSh)">
+          <ellipse cx="942" cy="313" rx="86" ry="11" fill="rgba(0,0,0,0.14)"/>
+          <rect x="924" y="295" width="36" height="20" fill="#D7CCC8" rx="5"/>
+          <rect x="887" y="218" width="120" height="97" fill="url(#h5w)" rx="8"/>
+          <rect x="887" y="218" width="120" height="20" fill="white" opacity="0.12" rx="8"/>
+          <ellipse cx="947" cy="220" rx="74" ry="47" fill="#00695C"/>
+          <ellipse cx="947" cy="209" rx="65" ry="39" fill="#00ACC1"/>
+          <ellipse cx="926" cy="189" rx="26" ry="15" fill="white" opacity="0.18"/>
+          <rect x="944" y="152" width="6" height="34" fill="#FFD54F"/>
+          <circle cx="947" cy="175" r="12" fill="#FFD54F"/>
+          <polygon points="940,162 954,162 947,146" fill="#FFC107"/>
+          <rect x="894" y="238" width="42" height="48" fill="url(#gWin)" rx="21 21 0 0"/>
+          <rect x="894" y="238" width="42" height="48" fill="none" stroke="white" stroke-width="2" rx="21 21 0 0"/>
+          <path d="M898,242 L909,242 L898,255 Z" fill="white" opacity="0.38"/>
+          <rect x="950" y="238" width="42" height="48" fill="url(#gWin)" rx="21 21 0 0"/>
+          <rect x="950" y="238" width="42" height="48" fill="none" stroke="white" stroke-width="2" rx="21 21 0 0"/>
+          <path d="M954,242 L965,242 L954,255 Z" fill="white" opacity="0.38"/>
+          <rect x="921" y="260" width="52" height="55" fill="#004D40" rx="26 26 0 0"/>
+          <path d="M925,264 L936,264 L925,278 Z" fill="white" opacity="0.24"/>
+          <circle cx="964" cy="290" r="6.5" fill="#FFD54F"/>
+          <rect x="916" y="313" width="62" height="7" fill="#9E9E9E" rx="3"/>
+          <text x="890" y="238" font-size="15" fill="#FFD54F">★</text>
+          <text x="988" y="238" font-size="15" fill="#FFD54F">★</text>
+          <text x="930" y="218" font-size="12" fill="#E0F7FA">✦</text>
+          <text x="951" y="218" font-size="12" fill="#E0F7FA">✦</text>
+          <text x="942" y="142" text-anchor="middle" font-size="13" fill="#006064" font-family="Nunito,sans-serif" font-weight="800">✨ Klikk!</text>
+        </g>
+        <!-- Flowers on ground -->
+        <circle cx="24" cy="302" r="8" fill="#FF80AB"/>
+        <rect x="21" y="302" width="6" height="12" fill="#388E3C" rx="2"/>
+        <circle cx="298" cy="303" r="8" fill="#FF4081"/>
+        <rect x="295" y="303" width="6" height="11" fill="#388E3C" rx="2"/>
+        <circle cx="498" cy="304" r="7" fill="#FFEB3B"/>
+        <rect x="495" y="304" width="6" height="10" fill="#388E3C" rx="2"/>
+        <circle cx="690" cy="302" r="8" fill="#CE93D8"/>
+        <rect x="687" y="302" width="6" height="12" fill="#388E3C" rx="2"/>
+        <circle cx="876" cy="302" r="7" fill="#80DEEA"/>
+        <rect x="873" y="302" width="6" height="10" fill="#388E3C" rx="2"/>
+        <text x="525" y="422" text-anchor="middle" font-size="15" fill="rgba(255,255,255,0.82)" font-family="Nunito,sans-serif" font-weight="700">👆 Klikk på et hus for å gå inn!</text>
+      </svg>
+    </div>
+  </div>
+  <div class="du-panel">
+    <div class="cat-tabs">
+      <button class="cat on" onclick="setCat('hair',this)">💇 Hår</button>
+      <button class="cat" onclick="setCat('hcolor',this)">🎨 Farge</button>
+      <button class="cat" onclick="setCat('top',this)">👗 Topp</button>
+      <button class="cat" onclick="setCat('bottom',this)">👖 Bunn</button>
+      <button class="cat" onclick="setCat('shoes',this)">👟 Sko</button>
+      <button class="cat" onclick="setCat('hat',this)">👑 Hatt</button>
+    </div>
+    <div class="item-row" id="item-row"></div>
+  </div>
+</div>
+
+<!-- ROOM -->
+<div id="screen-room" class="screen">
+  <div class="r-hdr">
+    <div class="r-ttl" id="r-ttl">Rom</div>
+    <button class="lbtn" onclick="leaveRoom()">← Tilbake til gaten</button>
+  </div>
+  <div class="r-main">
+    <svg viewBox="0 0 800 500" id="r-svg" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// AUDIO
+// ============================================================
+let _ac=null;
+const aC=()=>{if(!_ac)_ac=new(window.AudioContext||window.webkitAudioContext)();if(_ac.state==='suspended')_ac.resume();return _ac;};
+const sfxBoing=()=>{const c=aC(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.setValueAtTime(240,c.currentTime);o.frequency.exponentialRampToValueAtTime(560,c.currentTime+0.1);o.frequency.exponentialRampToValueAtTime(380,c.currentTime+0.3);g.gain.setValueAtTime(0.3,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.32);o.start();o.stop(c.currentTime+0.32);};
+const sfxPop=()=>{const c=aC(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.setValueAtTime(800,c.currentTime);o.frequency.exponentialRampToValueAtTime(300,c.currentTime+0.11);g.gain.setValueAtTime(0.16,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.13);o.start();o.stop(c.currentTime+0.13);};
+const sfxClick=()=>{const c=aC(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='triangle';o.frequency.setValueAtTime(1100,c.currentTime);o.frequency.exponentialRampToValueAtTime(550,c.currentTime+0.08);g.gain.setValueAtTime(0.1,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.1);o.start();o.stop(c.currentTime+0.1);};
+const sfxChime=()=>{const c=aC();[523,659,784,1046].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=f;const t=c.currentTime+i*0.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.2,t+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+0.55);o.start(t);o.stop(t+0.6);});};
+const sfxWhoosh=()=>{const c=aC(),n=c.createBuffer(1,c.sampleRate*0.3,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=n;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(1800,c.currentTime);f.frequency.exponentialRampToValueAtTime(4400,c.currentTime+0.3);const g=c.createGain();g.gain.setValueAtTime(0.1,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.3);s.connect(f);f.connect(g);g.connect(c.destination);s.start();s.stop(c.currentTime+0.3);};
+const sfxSparkle=()=>{const c=aC();[2093,1568,2637,3136].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='triangle';o.frequency.value=f;const t=c.currentTime+i*0.07;g.gain.setValueAtTime(0.09,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.24);o.start(t);o.stop(t+0.24);});};
+
+// ============================================================
+// DOLL DATA
+// ============================================================
+const DOLLS=[
+  {name:'Tiril',sk:'#FDDBB4',skL:'#FFF3DC',ch:'#FF9090',lip:'#FF5252',
+   iL:'#72B8E8',iM:'#1976D2',iD:'#0D3B82',brow:'#6D3E1A',
+   defHair:'#8B4513',defTop:0,defHat:-1},
+  {name:'Maja',sk:'#E8A87C',skL:'#F5C8A0',ch:'#D4856A',lip:'#BF360C',
+   iL:'#A0714A',iM:'#6B4020',iD:'#3E2010',brow:'#3E2010',
+   defHair:'#1a1a1a',defTop:2,defHat:1},
+  {name:'Nora',sk:'#C68642',skL:'#E0A060',ch:'#A05030',lip:'#BF360C',
+   iL:'#C89040',iM:'#8B5C00',iD:'#4A3000',brow:'#2C1810',
+   defHair:'#2C1810',defTop:1,defHat:0},
+];
+const HC=['#8B4513','#C8A850','#1a1a1a','#FF4081','#FF5722','#7B1FA2','#FF6D00','#F5F5F5'];
+const HCN=['Brun','Blond','Svart','Rosa','Rød','Lilla','Kobber','Hvit'];
+const ROOMS=[
+  {t:'🛋️ Stuen – Hus 1'},{t:'🍰 Kjøkkenet – Hus 2'},
+  {t:'👸 Prinsessesoverom – Hus 3'},{t:'🎠 Lekerommet – Hus 4'},
+  {t:'🔮 Magisk rom – Hus 5'},
+];
+const state={doll:0,outfit:{hair:0,hc:'#8B4513',top:0,bot:0,shoes:0,hat:-1},cat:'hair'};
+
+// ============================================================
+// CHARACTER DRAWING — AVATAR WORLD CHIBI STYLE
+// ============================================================
+function hlx(h,a){const n=parseInt(h.replace('#',''),16),r=Math.min(255,(n>>16)+a),g=Math.min(255,((n>>8)&0xFF)+a),b=Math.min(255,(n&0xFF)+a);return'#'+((r<<16)|(g<<8)|b).toString(16).padStart(6,'0');}
+
+// Avatar World-style big chibi eye
+// Head: cx=75, cy=60, r=53. Eye centers: L(55,57) R(95,57). Sclera: rx=17, ry=19
+function eye(cx,cy){
+  return`
+  <ellipse cx="${cx}" cy="${cy}" rx="18.5" ry="20.5" fill="rgba(0,0,0,0.07)"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="17" ry="19" fill="white"/>
+  <circle cx="${cx}" cy="${cy+1.5}" r="13" fill="url(#ig)"/>
+  <circle cx="${cx}" cy="${cy+1.5}" r="13" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="0.8"/>
+  <circle cx="${cx}" cy="${cy+1.5}" r="7.5" fill="#07070E"/>
+  <ellipse cx="${cx-5}" cy="${cy-6}" rx="5" ry="6.5" fill="white"/>
+  <circle cx="${cx+6}" cy="${cy-1.5}" r="2.8" fill="white" opacity="0.9"/>
+  <path d="M${cx-17},${cy-4} C${cx-14},${cy-27} ${cx+14},${cy-27} ${cx+17},${cy-6}" stroke="#07070E" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+  <line x1="${cx-17}" y1="${cy-5}" x2="${cx-22}" y2="${cy-16}" stroke="#07070E" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="${cx-11}" y1="${cy-20}" x2="${cx-13}" y2="${cy-30}" stroke="#07070E" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="${cx-3}" y1="${cy-24}" x2="${cx-3}" y2="${cy-34}" stroke="#07070E" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="${cx+6}" y1="${cy-23}" x2="${cx+7}" y2="${cy-33}" stroke="#07070E" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="${cx+14}" y1="${cy-19}" x2="${cx+17}" y2="${cy-28}" stroke="#07070E" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="${cx+17}" y1="${cy-7}" x2="${cx+23}" y2="${cy-16}" stroke="#07070E" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M${cx-13},${cy+16} Q${cx},${cy+21} ${cx+13},${cy+16}" stroke="rgba(0,0,0,0.17)" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+}
+
+function face(d){
+  return`
+  <path d="M43,43 Q56,36 70,43" stroke="${d.brow}" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M80,43 Q94,36 107,43" stroke="${d.brow}" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  ${eye(55,57)}${eye(95,57)}
+  <ellipse cx="29" cy="75" rx="22" ry="15" fill="url(#cg)"/>
+  <ellipse cx="121" cy="75" rx="22" ry="15" fill="url(#cg)"/>
+  <circle cx="71" cy="78" r="2" fill="rgba(0,0,0,0.12)"/>
+  <circle cx="79" cy="78" r="2" fill="rgba(0,0,0,0.12)"/>
+  <path d="M62,84 Q69,79 75,82 Q81,79 88,84" stroke="${d.lip}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M64,87 Q75,95 86,87" stroke="${d.lip}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="75" cy="86" r="4.5" fill="white" opacity="0.18"/>`;
+}
+
+function hairBack(s,hc){
+  const g='url(#hg)';
+  return[
+    `<rect x="24" y="22" width="102" height="168" fill="${g}" rx="16"/>`,
+    `<rect x="24" y="22" width="102" height="82" fill="${g}" rx="16"/>`,
+    `<rect x="24" y="22" width="102" height="76" fill="${g}" rx="16"/>
+     <ellipse cx="28" cy="148" rx="20" ry="58" fill="${hc}"/>
+     <ellipse cx="122" cy="148" rx="20" ry="58" fill="${hc}"/>`,
+    `<rect x="24" y="22" width="102" height="168" fill="${g}" rx="16"/>
+     <circle cx="24" cy="110" r="20" fill="${hc}"/>
+     <circle cx="24" cy="140" r="18" fill="${hc}"/>
+     <circle cx="24" cy="168" r="15" fill="${hc}"/>
+     <circle cx="126" cy="110" r="20" fill="${hc}"/>
+     <circle cx="126" cy="140" r="18" fill="${hc}"/>
+     <circle cx="126" cy="168" r="15" fill="${hc}"/>`,
+  ][s]||`<rect x="24" y="22" width="102" height="168" fill="${g}" rx="16"/>`;
+}
+
+function hairFront(s,hc,hl){
+  const g='url(#hg)';
+  return[
+    // Long — swept bangs with side pieces
+    `<ellipse cx="75" cy="20" rx="55" ry="24" fill="${g}"/>
+     <ellipse cx="38" cy="44" rx="24" ry="21" fill="${g}"/>
+     <ellipse cx="112" cy="44" rx="24" ry="21" fill="${g}"/>
+     <ellipse cx="58" cy="37" rx="16" ry="13" fill="${g}"/>
+     <ellipse cx="92" cy="37" rx="16" ry="13" fill="${g}"/>
+     <ellipse cx="75" cy="34" rx="14" ry="10" fill="${g}"/>
+     <ellipse cx="58" cy="18" rx="16" ry="9" fill="${hl}" opacity="0.38"/>`,
+    // Short neat bob
+    `<ellipse cx="75" cy="20" rx="55" ry="22" fill="${g}"/>
+     <ellipse cx="38" cy="42" rx="22" ry="18" fill="${g}"/>
+     <ellipse cx="112" cy="42" rx="22" ry="18" fill="${g}"/>
+     <ellipse cx="75" cy="32" rx="18" ry="12" fill="${g}"/>
+     <ellipse cx="58" cy="17" rx="14" ry="8" fill="${hl}" opacity="0.38"/>`,
+    // Twintail buns
+    `<ellipse cx="75" cy="20" rx="55" ry="22" fill="${g}"/>
+     <circle cx="36" cy="26" r="24" fill="${g}"/>
+     <circle cx="114" cy="26" r="24" fill="${g}"/>
+     <ellipse cx="30" cy="18" rx="13" ry="9" fill="${hl}" opacity="0.38"/>
+     <ellipse cx="108" cy="18" rx="13" ry="9" fill="${hl}" opacity="0.38"/>
+     <ellipse cx="75" cy="34" rx="16" ry="11" fill="${g}"/>`,
+    // Curly voluminous
+    `<ellipse cx="75" cy="14" rx="58" ry="30" fill="${g}"/>
+     <ellipse cx="34" cy="36" rx="28" ry="26" fill="${g}"/>
+     <ellipse cx="116" cy="36" rx="28" ry="26" fill="${g}"/>
+     <circle cx="50" cy="20" r="18" fill="${hl}" opacity="0.22"/>
+     <circle cx="75" cy="10" r="18" fill="${hl}" opacity="0.22"/>
+     <circle cx="100" cy="20" r="18" fill="${hl}" opacity="0.22"/>`,
+  ][s]||`<ellipse cx="75" cy="20" rx="55" ry="24" fill="${g}"/>`;
+}
+
+function bodyParts(d){
+  return`
+  <ellipse cx="22" cy="65" rx="13" ry="11" fill="url(#sg)"/>
+  <ellipse cx="22" cy="65" rx="8" ry="7" fill="${d.sk}" opacity="0.45"/>
+  <ellipse cx="128" cy="65" rx="13" ry="11" fill="url(#sg)"/>
+  <ellipse cx="128" cy="65" rx="8" ry="7" fill="${d.sk}" opacity="0.45"/>
+  <rect x="69" y="107" width="12" height="18" fill="url(#sg)" rx="5"/>
+  <rect x="53" y="117" width="44" height="36" fill="url(#sg)" rx="10"/>
+  <ellipse cx="36" cy="127" rx="14" ry="19" fill="url(#sg)"/>
+  <ellipse cx="114" cy="127" rx="14" ry="19" fill="url(#sg)"/>
+  <circle cx="23" cy="148" r="13" fill="url(#sg)"/>
+  <circle cx="127" cy="148" r="13" fill="url(#sg)"/>
+  <circle cx="12" cy="141" r="5.5" fill="url(#sg)"/>
+  <circle cx="12" cy="148" r="5.5" fill="url(#sg)"/>
+  <circle cx="13" cy="155" r="5.5" fill="url(#sg)"/>
+  <circle cx="138" cy="141" r="5.5" fill="url(#sg)"/>
+  <circle cx="138" cy="148" r="5.5" fill="url(#sg)"/>
+  <circle cx="137" cy="155" r="5.5" fill="url(#sg)"/>
+  <rect x="59" y="151" width="14" height="38" fill="url(#sg)" rx="7"/>
+  <rect x="77" y="151" width="14" height="38" fill="url(#sg)" rx="7"/>
+  <circle cx="75" cy="60" r="53" fill="url(#sg)"/>`;
+}
+
+function topCloth(s){
+  const p=[['#FF6EB4','#E91E63','#FF9EC7'],['#CE93D8','#7B1FA2','#F3E5F5'],['#80DEEA','#006064','#E0F7FA'],['#FFD54F','#E65100','#FFF9C4']];
+  const[c1,c2,c3]=p[s]||p[0];
+  const dg=`<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient>`;
+  const shirts=[
+    // 0 T-shirt
+    `<defs>${dg}</defs>
+     <rect x="53" y="117" width="44" height="34" fill="url(#tg)" rx="9"/>
+     <rect x="27" y="120" width="28" height="16" fill="url(#tg)" rx="8"/>
+     <rect x="95" y="120" width="28" height="16" fill="url(#tg)" rx="8"/>
+     <rect x="53" y="117" width="44" height="7" fill="white" opacity="0.12" rx="9"/>
+     <circle cx="75" cy="128" r="5" fill="${c3}" opacity="0.7"/>`,
+    // 1 Dress (covers body+legs)
+    `<defs>${dg}</defs>
+     <rect x="53" y="117" width="44" height="34" fill="url(#tg)" rx="9"/>
+     <rect x="27" y="120" width="28" height="16" fill="url(#tg)" rx="8"/>
+     <rect x="95" y="120" width="28" height="16" fill="url(#tg)" rx="8"/>
+     <polygon points="40,148 110,148 126,192 24,192" fill="${c2}"/>
+     <polygon points="40,148 110,148 110,158 40,158" fill="${c1}" opacity="0.4"/>
+     <line x1="55" y1="155" x2="40" y2="190" stroke="${c3}" stroke-width="1.8" opacity="0.55"/>
+     <line x1="75" y1="152" x2="75" y2="192" stroke="${c3}" stroke-width="1.8" opacity="0.55"/>
+     <line x1="95" y1="155" x2="110" y2="190" stroke="${c3}" stroke-width="1.8" opacity="0.55"/>
+     <rect x="53" y="117" width="44" height="7" fill="white" opacity="0.12" rx="9"/>`,
+    // 2 Hoodie
+    `<defs>${dg}</defs>
+     <rect x="53" y="117" width="44" height="34" fill="url(#tg)" rx="9"/>
+     <rect x="25" y="119" width="30" height="22" fill="url(#tg)" rx="9"/>
+     <rect x="95" y="119" width="30" height="22" fill="url(#tg)" rx="9"/>
+     <rect x="53" y="117" width="44" height="7" fill="white" opacity="0.12" rx="9"/>
+     <rect x="53" y="120" width="44" height="7" fill="${c2}" opacity="0.4"/>
+     <rect x="68" y="117" width="14" height="10" fill="${c1}" rx="0 0 4 4"/>
+     <rect x="70" y="122" width="10" height="5" fill="${c3}" rx="2"/>`,
+    // 3 Princess dress (covers body+legs)
+    `<defs>${dg}</defs>
+     <rect x="53" y="117" width="44" height="34" fill="url(#tg)" rx="9"/>
+     <rect x="27" y="120" width="28" height="16" fill="url(#tg)" rx="8"/>
+     <rect x="95" y="120" width="28" height="16" fill="url(#tg)" rx="8"/>
+     <polygon points="34,148 116,148 134,195 16,195" fill="${c2}"/>
+     <polygon points="34,148 116,148 112,160 38,160" fill="${c1}" opacity="0.5"/>
+     <circle cx="75" cy="125" r="6" fill="${c3}"/>
+     <circle cx="64" cy="130" r="4" fill="${c3}" opacity="0.7"/>
+     <circle cx="86" cy="130" r="4" fill="${c3}" opacity="0.7"/>
+     <path d="M42,165 Q75,172 108,165" stroke="${c3}" stroke-width="2" fill="none" opacity="0.6"/>
+     <path d="M38,176 Q75,183 112,176" stroke="${c3}" stroke-width="2" fill="none" opacity="0.6"/>
+     <path d="M34,186 Q75,193 116,186" stroke="${c3}" stroke-width="2" fill="none" opacity="0.6"/>
+     <rect x="53" y="117" width="44" height="7" fill="white" opacity="0.12" rx="9"/>`,
+  ];
+  return shirts[s]||shirts[0];
+}
+
+function botCloth(s,top){
+  if(top===1||top===3)return'';
+  return[
+    `<polygon points="52,152 98,152 114,192 36,192" fill="#F48FB1"/>
+     <polygon points="52,152 98,152 98,163 52,163" fill="#F06292" opacity="0.45"/>`,
+    `<rect x="58" y="151" width="15" height="40" fill="#5C6BC0" rx="7"/>
+     <rect x="77" y="151" width="15" height="40" fill="#5C6BC0" rx="7"/>
+     <rect x="53" y="149" width="44" height="14" fill="#3949AB" rx="5"/>`,
+    `<rect x="53" y="151" width="44" height="26" fill="#80CBC4" rx="8"/>
+     <line x1="75" y1="151" x2="75" y2="177" stroke="white" stroke-width="2" opacity="0.5"/>`,
+  ][s]||'';
+}
+
+function shoes(s){
+  return[
+    `<rect x="50" y="186" width="24" height="13" fill="#5D4037" rx="6"/>
+     <rect x="76" y="186" width="24" height="13" fill="#5D4037" rx="6"/>
+     <rect x="49" y="180" width="26" height="9" fill="#795548" rx="4"/>
+     <rect x="75" y="180" width="26" height="9" fill="#795548" rx="4"/>
+     <rect x="52" y="182" width="9" height="3" fill="white" opacity="0.18" rx="1"/>
+     <rect x="78" y="182" width="9" height="3" fill="white" opacity="0.18" rx="1"/>`,
+    `<rect x="50" y="184" width="24" height="13" fill="white" rx="7"/>
+     <rect x="76" y="184" width="24" height="13" fill="white" rx="7"/>
+     <rect x="50" y="180" width="24" height="7" fill="#FF5722" rx="4"/>
+     <rect x="76" y="180" width="24" height="7" fill="#FF5722" rx="4"/>
+     <rect x="52" y="184" width="11" height="3.5" fill="white" opacity="0.4" rx="1"/>
+     <rect x="78" y="184" width="11" height="3.5" fill="white" opacity="0.4" rx="1"/>`,
+    `<ellipse cx="62" cy="192" rx="16" ry="9" fill="#FFCCBC"/>
+     <ellipse cx="88" cy="192" rx="16" ry="9" fill="#FFCCBC"/>
+     <path d="M50,190 Q62,196 74,190" stroke="#FF80AB" stroke-width="2.2" fill="none"/>
+     <path d="M76,190 Q88,196 100,190" stroke="#FF80AB" stroke-width="2.2" fill="none"/>`,
+  ][s]||'';
+}
+
+function hat(s,hc,hl){
+  if(s===-1)return'';
+  return[
+    `<polygon points="55,32 66,8 75,22 84,8 95,32" fill="#FFD700"/>
+     <rect x="52" y="30" width="46" height="11" fill="#FFC107" rx="5"/>
+     <circle cx="66" cy="12" r="7" fill="#FF1744"/>
+     <circle cx="75" cy="22" r="6" fill="#2196F3"/>
+     <circle cx="84" cy="12" r="7" fill="#4CAF50"/>
+     <ellipse cx="75" cy="31" rx="23" ry="4.5" fill="#FFB300" opacity="0.45"/>`,
+    `<path d="M50,24 Q75,10 100,24 Q75,40 50,24Z" fill="#FF80AB"/>
+     <circle cx="75" cy="26" r="10" fill="#FF4081"/>
+     <circle cx="75" cy="26" r="6" fill="#FF80AB"/>
+     <ellipse cx="64" cy="22" rx="9" ry="5" fill="white" opacity="0.28"/>`,
+    `<ellipse cx="75" cy="37" rx="38" ry="10" fill="#4E342E"/>
+     <rect x="57" y="5" width="36" height="35" fill="#3E2723" rx="5"/>
+     <rect x="59" y="33" width="32" height="7" fill="#6D4C41"/>
+     <ellipse cx="75" cy="15" rx="9" ry="6" fill="${hl}" opacity="0.35"/>`,
+  ][s]||'';
+}
+
+function drawChar(el,di,outfit){
+  const d=DOLLS[di];
+  const hc=outfit.hc;
+  const hl=hlx(hc,62);
+  el.innerHTML=`<defs>
+    <radialGradient id="sg" cx="34%" cy="26%" r="70%">
+      <stop offset="0%" stop-color="${d.skL}"/>
+      <stop offset="100%" stop-color="${d.sk}"/>
+    </radialGradient>
+    <radialGradient id="ig" cx="36%" cy="26%" r="64%">
+      <stop offset="0%" stop-color="${d.iL}"/>
+      <stop offset="55%" stop-color="${d.iM}"/>
+      <stop offset="100%" stop-color="${d.iD}"/>
+    </radialGradient>
+    <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${d.ch}" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="${d.ch}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hg" x1="12%" y1="0%" x2="88%" y2="55%">
+      <stop offset="0%" stop-color="${hc}"/>
+      <stop offset="40%" stop-color="${hl}"/>
+      <stop offset="100%" stop-color="${hc}"/>
+    </linearGradient>
+  </defs>
+  ${hairBack(outfit.hair,hc)}
+  ${bodyParts(d)}
+  ${topCloth(outfit.top)}
+  ${botCloth(outfit.bot,outfit.top)}
+  ${shoes(outfit.shoes)}
+  ${face(d)}
+  ${hat(outfit.hat,hc,hl)}
+  ${hairFront(outfit.hair,hc,hl)}`;
+}
+
+// ============================================================
+// DRESS-UP UI
+// ============================================================
+const CATS={
+  hair:{names:['Langt','Kort','Dobbelknut','Krøller'],icons:['🦱','💇','🎀','💫']},
+  hcolor:{names:HCN,colors:HC},
+  top:{names:['T-skjorte','Kjole','Hettejakke','Prinsessekjole'],icons:['👕','👗','🧥','👸']},
+  bottom:{names:['Skjørt','Bukse','Shorts'],icons:['🩱','👖','🩳']},
+  shoes:{names:['Støvler','Sneakers','Ballerina'],icons:['🥾','👟','🩰']},
+  hat:{names:['Ingen','Krone','Sløyfe','Hatt'],icons:['❌','👑','🎀','🎩']},
+};
+
+function setCat(c,btn){
+  sfxClick();
+  state.cat=c;
+  document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderItems();
+}
+
+function renderItems(){
+  const cat=state.cat,cfg=CATS[cat],row=document.getElementById('item-row');
+  if(cat==='hcolor'){
+    row.innerHTML=HC.map((c,i)=>`
+      <button class="ibtn${state.outfit.hc===c?' sel':''}" onclick="applyItem('hcolor',${i})" title="${HCN[i]}">
+        <div style="width:38px;height:38px;border-radius:50%;background:${c};box-shadow:inset 0 3px 8px rgba(255,255,255,0.3),inset 0 -2px 5px rgba(0,0,0,0.15)"></div>
+      </button>`).join('');
+    return;
+  }
+  const isHat=cat==='hat';
+  row.innerHTML=cfg.names.map((n,i)=>{
+    const sel=isHat?(i===0?state.outfit.hat===-1:state.outfit.hat===i-1):(state.outfit[cat]===i);
+    return`<button class="ibtn${sel?' sel':''}" onclick="applyItem('${cat}',${i})" title="${n}">
+      <div style="font-size:1.6rem;line-height:1">${cfg.icons[i]}</div>
+      <div style="font-size:0.48rem;margin-top:2px;color:#666;font-weight:800;max-width:50px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${n}</div>
+    </button>`;
+  }).join('');
+}
+
+function applyItem(cat,i){
+  const isSpecial=cat==='hat'||cat==='hcolor';
+  isSpecial?sfxSparkle():sfxPop();
+  const btn=event.currentTarget;
+  btn.classList.add('sparkle-anim');
+  setTimeout(()=>btn.classList.remove('sparkle-anim'),320);
+  switch(cat){
+    case'hair':    state.outfit.hair=i;break;
+    case'hcolor':  state.outfit.hc=HC[i];break;
+    case'top':     state.outfit.top=i;break;
+    case'bottom':  state.outfit.bot=i;break;
+    case'shoes':   state.outfit.shoes=i;break;
+    case'hat':     state.outfit.hat=i===0?-1:i-1;break;
+  }
+  updateAv();renderItems();
+}
+
+function updateAv(){
+  const el=document.getElementById('main-av');
+  if(el)drawChar(el,state.doll,state.outfit);
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>{s.classList.remove('active','screen-pop');});
+  const el=document.getElementById('screen-'+id);
+  el.classList.add('active');
+  requestAnimationFrame(()=>el.classList.add('screen-pop'));
+}
+function pickDoll(i){
+  sfxBoing();
+  state.doll=i;
+  const d=DOLLS[i];
+  state.outfit={hair:i%4,hc:d.defHair,top:d.defTop,bot:0,shoes:i%3,hat:d.defHat};
+  document.getElementById('av-name').textContent=d.name;
+  showScreen('neighborhood');
+  updateAv();renderItems();
+}
+function goSelect(){sfxClick();showScreen('select');}
+function enterRoom(idx){
+  sfxChime();
+  const g=document.getElementById('h'+idx);
+  if(g){g.classList.add('hglow-on');setTimeout(()=>g.classList.remove('hglow-on'),1200);}
+  state.room=idx;
+  document.getElementById('r-ttl').textContent=ROOMS[idx].t;
+  document.getElementById('r-svg').innerHTML=ROOM_FNS[idx]();
+  setTimeout(()=>showScreen('room'),400);
+}
+function leaveRoom(){sfxWhoosh();showScreen('neighborhood');}
+
+// ============================================================
+// ROOMS
+// ============================================================
+const ROOM_FNS=[
+()=>`<defs>
+  <linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D7A06A"/><stop offset="100%" stop-color="#8D5524"/></linearGradient>
+  <linearGradient id="rw" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF8E1"/><stop offset="100%" stop-color="#FFE0B2"/></linearGradient>
+</defs>
+<rect width="800" height="500" fill="url(#rw)"/>
+<rect y="328" width="800" height="172" fill="url(#rf)"/>
+<line x1="0" y1="368" x2="800" y2="368" stroke="#8B4513" stroke-width="1.3" opacity="0.2"/>
+<line x1="0" y1="408" x2="800" y2="408" stroke="#8B4513" stroke-width="1.3" opacity="0.2"/>
+<line x1="0" y1="448" x2="800" y2="448" stroke="#8B4513" stroke-width="1.3" opacity="0.2"/>
+<rect x="50" y="50" width="158" height="142" fill="#B3E5FC" rx="10"/>
+<rect x="50" y="50" width="158" height="142" fill="none" stroke="#795548" stroke-width="8" rx="10"/>
+<line x1="129" y1="50" x2="129" y2="192" stroke="#795548" stroke-width="5"/>
+<line x1="50" y1="121" x2="208" y2="121" stroke="#795548" stroke-width="5"/>
+<path d="M56,56 L90,56 L56,90 Z" fill="white" opacity="0.35"/>
+<path d="M135,56 L169,56 L135,90 Z" fill="white" opacity="0.35"/>
+<rect x="44" y="42" width="178" height="15" fill="#F48FB1" rx="5"/>
+<rect x="317" y="40" width="170" height="122" fill="white" rx="6" stroke="#A1887F" stroke-width="5"/>
+<rect x="327" y="50" width="150" height="102" fill="#AED6F1" rx="3"/>
+<circle cx="360" cy="90" r="26" fill="#FFD700"/>
+<ellipse cx="402" cy="106" rx="58" ry="32" fill="#66BB6A"/>
+<rect x="560" y="192" width="222" height="148" fill="#1A1A2E" rx="14"/>
+<rect x="572" y="204" width="198" height="124" fill="#0D2137" rx="7"/>
+<rect x="572" y="204" width="198" height="124" fill="#1565C0" rx="7" opacity="0.55"/>
+<polygon points="656,246 656,286 692,266" fill="#FFD700"/>
+<circle cx="671" cy="266" r="34" fill="#1976D2" opacity="0.45"/>
+<rect x="646" y="336" width="58" height="18" fill="#424242" rx="4"/>
+<rect x="620" y="352" width="110" height="10" fill="#616161" rx="5"/>
+<rect x="143" y="270" width="370" height="110" fill="#E53935" rx="20"/>
+<rect x="133" y="248" width="390" height="52" fill="#C62828" rx="15"/>
+<rect x="133" y="260" width="48" height="107" fill="#C62828" rx="14"/>
+<rect x="465" y="260" width="48" height="107" fill="#C62828" rx="14"/>
+<ellipse cx="258" cy="263" rx="70" ry="22" fill="#EF9A9A" opacity="0.78"/>
+<ellipse cx="397" cy="263" rx="70" ry="22" fill="#EF9A9A" opacity="0.78"/>
+<rect x="143" y="270" width="370" height="14" fill="white" opacity="0.07" rx="5"/>
+<rect x="196" y="380" width="268" height="62" fill="#A1887F" rx="12"/>
+<rect x="196" y="380" width="268" height="12" fill="white" opacity="0.1" rx="12"/>
+<rect x="210" y="438" width="17" height="36" fill="#795548" rx="5"/>
+<rect x="433" y="438" width="17" height="36" fill="#795548" rx="5"/>
+<rect x="298" y="360" width="36" height="24" fill="#FFCC02" rx="5"/>
+<ellipse cx="316" cy="360" rx="18" ry="6" fill="#FFE57F"/>
+<rect x="730" y="296" width="24" height="56" fill="#8D6E63" rx="6"/>
+<circle cx="742" cy="288" r="34" fill="#2E7D32"/>
+<circle cx="722" cy="304" r="22" fill="#388E3C"/>
+<circle cx="762" cy="304" r="22" fill="#388E3C"/>
+<ellipse cx="736" cy="278" rx="16" ry="10" fill="#66BB6A" opacity="0.45"/>
+<ellipse cx="328" cy="384" rx="170" ry="38" fill="#CE93D8" opacity="0.38"/>
+<text x="400" y="492" text-anchor="middle" font-size="20" fill="#5D4037" font-family="Nunito,sans-serif" font-weight="800">Hyggelig stue! 🛋️</text>`,
+
+()=>`<defs>
+  <pattern id="tile" width="44" height="44" patternUnits="userSpaceOnUse">
+    <rect width="44" height="44" fill="#E3F2FD"/>
+    <rect width="43" height="43" fill="none" stroke="#BBDEFB" stroke-width="1.5"/>
+  </pattern>
+  <linearGradient id="rw2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#B3E5FC"/><stop offset="100%" stop-color="#E3F2FD"/>
+  </linearGradient>
+</defs>
+<rect width="800" height="500" fill="url(#rw2)"/>
+<rect y="328" width="800" height="172" fill="url(#tile)"/>
+<rect x="0" y="230" width="800" height="66" fill="#81D4FA"/>
+<rect x="0" y="230" width="800" height="9" fill="#4FC3F7" opacity="0.6"/>
+<rect x="0" y="275" width="318" height="62" fill="#FFECB3" rx="6"/>
+<rect x="0" y="275" width="318" height="11" fill="white" opacity="0.14" rx="6"/>
+<rect x="484" y="275" width="316" height="62" fill="#FFECB3" rx="6"/>
+<rect x="484" y="275" width="316" height="11" fill="white" opacity="0.14" rx="6"/>
+<rect x="12" y="66" width="258" height="142" fill="#FFCA28" rx="10"/>
+<rect x="278" y="66" width="242" height="142" fill="#FFCA28" rx="10"/>
+<rect x="530" y="66" width="258" height="142" fill="#FFCA28" rx="10"/>
+<rect x="12" y="66" width="258" height="22" fill="white" opacity="0.12" rx="10"/>
+<rect x="278" y="66" width="242" height="22" fill="white" opacity="0.12" rx="10"/>
+<rect x="530" y="66" width="258" height="22" fill="white" opacity="0.12" rx="10"/>
+<rect x="104" y="138" width="72" height="9" fill="#FF8F00" rx="4"/>
+<rect x="366" y="138" width="72" height="9" fill="#FF8F00" rx="4"/>
+<rect x="622" y="138" width="72" height="9" fill="#FF8F00" rx="4"/>
+<rect x="110" y="245" width="148" height="38" fill="#78909C" rx="6"/>
+<rect x="120" y="251" width="58" height="23" fill="#546E7A" rx="4"/>
+<rect x="186" y="251" width="58" height="23" fill="#546E7A" rx="4"/>
+<rect x="180" y="232" width="16" height="34" fill="#9E9E9E" rx="6"/>
+<circle cx="188" cy="234" r="8" fill="#BDBDBD"/>
+<rect x="516" y="245" width="170" height="38" fill="#37474F" rx="6"/>
+<circle cx="540" cy="256" r="13" fill="#455A64"/>
+<circle cx="576" cy="256" r="13" fill="#455A64"/>
+<circle cx="630" cy="256" r="13" fill="#FF5722" opacity="0.58"/>
+<circle cx="668" cy="256" r="13" fill="#FF5722" opacity="0.28"/>
+<rect x="190" y="342" width="420" height="124" fill="#FFECB3" rx="20"/>
+<rect x="190" y="342" width="420" height="19" fill="white" opacity="0.12" rx="20"/>
+<rect x="214" y="462" width="22" height="38" fill="#FFB300" rx="6"/>
+<rect x="564" y="462" width="22" height="38" fill="#FFB300" rx="6"/>
+<rect x="110" y="356" width="76" height="88" fill="#FF8F00" rx="14"/>
+<rect x="110" y="328" width="76" height="44" fill="#FF6F00" rx="12"/>
+<rect x="614" y="356" width="76" height="88" fill="#FF8F00" rx="14"/>
+<rect x="614" y="328" width="76" height="44" fill="#FF6F00" rx="12"/>
+<rect x="346" y="275" width="108" height="72" fill="#F8BBD9" rx="10"/>
+<rect x="346" y="275" width="108" height="17" fill="#F48FB1" rx="10"/>
+<rect x="346" y="298" width="108" height="23" fill="#FCE4EC" opacity="0.6"/>
+<path d="M346,275 Q360,266 372,275 Q384,266 396,275 Q408,266 420,275 Q432,266 444,275 Q450,266 454,275" fill="none" stroke="white" stroke-width="5"/>
+<rect x="364" y="251" width="10" height="27" fill="#FFCC02"/>
+<rect x="388" y="247" width="10" height="30" fill="#FF80AB"/>
+<rect x="412" y="250" width="10" height="28" fill="#80DEEA"/>
+<circle cx="369" cy="249" r="6" fill="#FF6F00"/>
+<circle cx="393" cy="245" r="6" fill="#FF6F00"/>
+<circle cx="417" cy="248" r="6" fill="#FF6F00"/>
+<circle cx="369" cy="244" r="9" fill="#FFE082" opacity="0.58"/>
+<circle cx="393" cy="240" r="9" fill="#FFE082" opacity="0.58"/>
+<circle cx="417" cy="243" r="9" fill="#FFE082" opacity="0.58"/>
+<ellipse cx="400" cy="346" rx="68" ry="13" fill="#CE93D8"/>
+<rect x="388" y="346" width="24" height="19" fill="#BA68C8" rx="4"/>
+<ellipse cx="400" cy="365" rx="36" ry="11" fill="#AB47BC"/>
+<text x="400" y="492" text-anchor="middle" font-size="20" fill="#01579B" font-family="Nunito,sans-serif" font-weight="800">Bursdagskake! 🎂🎉</text>`,
+
+()=>`<defs>
+  <linearGradient id="rf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F3E5F5"/><stop offset="100%" stop-color="#CE93D8"/></linearGradient>
+  <linearGradient id="rw3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F3E8FF"/><stop offset="100%" stop-color="#E8D0FF"/></linearGradient>
+</defs>
+<rect width="800" height="500" fill="url(#rw3)"/>
+<rect y="328" width="800" height="172" fill="url(#rf3)"/>
+<text x="44" y="76" font-size="22" opacity="0.2">⭐</text><text x="164" y="128" font-size="17" opacity="0.2">✨</text>
+<text x="294" y="56" font-size="26" opacity="0.2">⭐</text><text x="434" y="98" font-size="20" opacity="0.2">✨</text>
+<text x="564" y="68" font-size="24" opacity="0.2">⭐</text><text x="694" y="46" font-size="17" opacity="0.2">✨</text>
+<rect x="144" y="80" width="14" height="266" fill="#FFD54F" rx="5"/>
+<rect x="442" y="80" width="14" height="266" fill="#FFD54F" rx="5"/>
+<rect x="130" y="74" width="336" height="35" fill="#FF80AB" rx="12"/>
+<rect x="130" y="74" width="336" height="14" fill="white" opacity="0.18" rx="12"/>
+<path d="M144,108 Q124,196 140,272" fill="#FF80AB" opacity="0.4"/>
+<path d="M456,108 Q476,196 460,272" fill="#FF80AB" opacity="0.4"/>
+<rect x="140" y="190" width="320" height="172" fill="#F8BBD9" rx="24"/>
+<path d="M140,208 Q300,155 460,208" fill="#F48FB1" stroke="#EC407A" stroke-width="3.5"/>
+<rect x="140" y="205" width="320" height="15" fill="white" opacity="0.1"/>
+<rect x="128" y="318" width="344" height="30" fill="#F06292" rx="12"/>
+<rect x="158" y="230" width="118" height="75" fill="white" rx="16"/>
+<ellipse cx="216" cy="232" rx="42" ry="9" fill="white" opacity="0.45"/>
+<rect x="288" y="230" width="118" height="75" fill="white" rx="16"/>
+<ellipse cx="346" cy="232" rx="42" ry="9" fill="white" opacity="0.45"/>
+<rect x="144" y="292" width="312" height="63" fill="#CE93D8" rx="14"/>
+<rect x="144" y="292" width="312" height="14" fill="white" opacity="0.11" rx="14"/>
+<text x="228" y="330" font-size="22" opacity="0.62">🌸</text>
+<text x="293" y="330" font-size="22" opacity="0.62">💜</text>
+<text x="360" y="330" font-size="22" opacity="0.62">🌸</text>
+<polygon points="238,64 258,38 300,52 342,38 362,64" fill="#FFD700" stroke="#FF8F00" stroke-width="2.5"/>
+<circle cx="258" cy="42" r="7.5" fill="#FF1744"/>
+<circle cx="300" cy="50" r="7.5" fill="#2196F3"/>
+<circle cx="342" cy="42" r="7.5" fill="#4CAF50"/>
+<ellipse cx="300" cy="63" rx="68" ry="6.5" fill="#FFB300" opacity="0.28"/>
+<rect x="558" y="192" width="198" height="170" fill="#CE93D8" rx="14"/>
+<rect x="558" y="192" width="198" height="22" fill="white" opacity="0.12" rx="14"/>
+<rect x="568" y="206" width="84" height="66" fill="#BA68C8" rx="8"/>
+<rect x="664" y="206" width="84" height="66" fill="#BA68C8" rx="8"/>
+<rect x="568" y="284" width="84" height="66" fill="#BA68C8" rx="8"/>
+<rect x="664" y="284" width="84" height="66" fill="#BA68C8" rx="8"/>
+<rect x="594" y="236" width="34" height="8" fill="#FFD54F" rx="3"/>
+<rect x="690" y="236" width="34" height="8" fill="#FFD54F" rx="3"/>
+<rect x="594" y="314" width="34" height="8" fill="#FFD54F" rx="3"/>
+<rect x="690" y="314" width="34" height="8" fill="#FFD54F" rx="3"/>
+<rect x="574" y="122" width="174" height="82" fill="#B3E5FC" rx="56"/>
+<rect x="574" y="122" width="174" height="82" fill="none" stroke="#FFD54F" stroke-width="6" rx="56"/>
+<path d="M588,128 L620,128 L588,160 Z" fill="white" opacity="0.26"/>
+<ellipse cx="307" cy="436" rx="218" ry="52" fill="#CE93D8" opacity="0.35"/>
+<ellipse cx="307" cy="436" rx="170" ry="40" fill="#F8BBD9" opacity="0.35"/>
+<text x="400" y="492" text-anchor="middle" font-size="20" fill="#4A148C" font-family="Nunito,sans-serif" font-weight="800">Søt prinsesseseng! 👸✨</text>`,
+
+()=>`<rect width="800" height="500" fill="#FFF3E0"/>
+<rect y="328" width="800" height="172" fill="#DCEDC8"/>
+<rect x="0" y="0" width="800" height="18" fill="#FF8A65"/>
+<rect x="0" y="18" width="800" height="18" fill="#FFD54F"/>
+<rect x="0" y="36" width="800" height="18" fill="#AED581"/>
+<rect x="0" y="54" width="800" height="18" fill="#64B5F6"/>
+<rect x="35" y="85" width="17" height="258" fill="#795548" rx="5"/>
+<rect x="346" y="85" width="17" height="258" fill="#795548" rx="5"/>
+<rect x="35" y="124" width="328" height="25" fill="#8D6E63" rx="6"/>
+<rect x="35" y="210" width="328" height="25" fill="#8D6E63" rx="6"/>
+<circle cx="90" cy="104" r="27" fill="#FFCC80"/>
+<circle cx="90" cy="80" r="21" fill="#FFCC80"/>
+<circle cx="74" cy="71" r="10" fill="#FFCC80"/>
+<circle cx="108" cy="71" r="10" fill="#FFCC80"/>
+<circle cx="86" cy="79" r="3.5" fill="#5D4037"/>
+<circle cx="96" cy="79" r="3.5" fill="#5D4037"/>
+<circle cx="91" cy="79" r="6.5" fill="#FFB74D"/>
+<path d="M84,87 Q91,94 98,87" stroke="#5D4037" stroke-width="2.2" fill="none"/>
+<rect x="148" y="100" width="70" height="35" fill="#F44336" rx="7"/>
+<rect x="160" y="86" width="48" height="20" fill="#E53935" rx="7"/>
+<circle cx="162" cy="137" r="13" fill="#212121"/>
+<circle cx="202" cy="137" r="13" fill="#212121"/>
+<circle cx="162" cy="137" r="7" fill="#9E9E9E"/>
+<circle cx="202" cy="137" r="7" fill="#9E9E9E"/>
+<rect x="164" y="90" width="33" height="16" fill="#90CAF9" rx="4"/>
+<path d="M152,104 L160,104 L152,117 Z" fill="white" opacity="0.28"/>
+<circle cx="274" cy="104" r="27" fill="#42A5F5"/>
+<path d="M251,90 Q274,104 297,90" stroke="white" stroke-width="2.5" fill="none"/>
+<path d="M251,120 Q274,106 297,120" stroke="white" stroke-width="2.5" fill="none"/>
+<circle cx="263" cy="94" r="9" fill="white" opacity="0.18"/>
+<rect x="48" y="170" width="38" height="38" fill="#FF5722" rx="4"/><text x="66" y="195" text-anchor="middle" font-size="20" fill="white" font-weight="800">A</text>
+<rect x="96" y="170" width="38" height="38" fill="#FFD600" rx="4"/><text x="114" y="195" text-anchor="middle" font-size="20" font-weight="800">B</text>
+<rect x="144" y="170" width="38" height="38" fill="#00BCD4" rx="4"/><text x="162" y="195" text-anchor="middle" font-size="20" fill="white" font-weight="800">C</text>
+<rect x="192" y="170" width="38" height="38" fill="#E040FB" rx="4"/><text x="210" y="195" text-anchor="middle" font-size="20" fill="white" font-weight="800">D</text>
+<rect x="240" y="170" width="38" height="38" fill="#4CAF50" rx="4"/><text x="258" y="195" text-anchor="middle" font-size="20" fill="white" font-weight="800">E</text>
+<ellipse cx="598" cy="320" rx="110" ry="28" fill="#A1887F"/>
+<ellipse cx="592" cy="264" rx="78" ry="62" fill="#FFCC80"/>
+<ellipse cx="664" cy="210" rx="46" ry="40" fill="#FFCC80"/>
+<polygon points="646,172 664,188 638,196" fill="#FFB74D"/>
+<polygon points="666,175 680,192 650,198" fill="#FFB74D"/>
+<circle cx="672" cy="205" r="8" fill="#5D4037"/>
+<circle cx="674" cy="203" r="3.5" fill="white"/>
+<path d="M515,273 Q492,296 504,334" fill="#8D6E63" stroke="#795548" stroke-width="5"/>
+<path d="M484,338 Q592,311 700,338" stroke="#795548" stroke-width="15" fill="none" stroke-linecap="round"/>
+<rect x="650" y="195" width="14" height="48" fill="#FF8F00" rx="5"/>
+<rect x="643" y="192" width="28" height="12" fill="#FFB300" rx="5"/>
+<rect x="353" y="363" width="14" height="56" fill="#F44336" rx="7" transform="rotate(-15,360,391)"/>
+<rect x="378" y="358" width="14" height="56" fill="#FFD600" rx="7" transform="rotate(5,385,386)"/>
+<rect x="402" y="361" width="14" height="56" fill="#4CAF50" rx="7" transform="rotate(-8,409,389)"/>
+<rect x="426" y="356" width="14" height="56" fill="#2196F3" rx="7" transform="rotate(12,433,384)"/>
+<rect x="450" y="361" width="14" height="56" fill="#E040FB" rx="7" transform="rotate(-4,457,389)"/>
+<text x="400" y="492" text-anchor="middle" font-size="20" fill="#E65100" font-family="Nunito,sans-serif" font-weight="800">Lekerommet! 🎠🎨</text>`,
+
+()=>{
+  let st='';
+  for(let i=0;i<70;i++){
+    const x=((Math.sin(i*47.3)*390+400)|0),y=((Math.cos(i*31.7)*215+185)|0);
+    const r=(i%3)+1,o=(0.32+((i*13)%100)/200).toFixed(2);
+    st+=`<circle cx="${x}" cy="${y}" r="${r}" fill="white" opacity="${o}"/>`;
+  }
+  return`<defs>
+  <radialGradient id="r5bg" cx="50%" cy="50%" r="70%">
+    <stop offset="0%" stop-color="#311B92"/><stop offset="100%" stop-color="#04001A"/>
+  </radialGradient>
+  <radialGradient id="orbG" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#E040FB" stop-opacity="0.88"/>
+    <stop offset="55%" stop-color="#7C4DFF" stop-opacity="0.44"/>
+    <stop offset="100%" stop-color="#7C4DFF" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="800" height="500" fill="url(#r5bg)"/>
+${st}
+<text x="48" y="76" font-size="24" fill="#FFD700" opacity="0.85">✦</text>
+<text x="186" y="53" font-size="18" fill="#E040FB" opacity="0.78">✦</text>
+<text x="352" y="82" font-size="26" fill="#40C4FF" opacity="0.68">✦</text>
+<text x="612" y="62" font-size="20" fill="#FFD700" opacity="0.85">✦</text>
+<text x="726" y="92" font-size="16" fill="#E040FB" opacity="0.75">✦</text>
+<circle cx="685" cy="130" r="62" fill="#FFF9C4" opacity="0.17"/>
+<circle cx="710" cy="113" r="62" fill="#04001A" opacity="0.97"/>
+<circle cx="685" cy="130" r="50" fill="#FFF9C4" opacity="0.82"/>
+<circle cx="671" cy="118" r="13" fill="#FFF9C4" opacity="0.18"/>
+<circle cx="250" cy="315" r="87" fill="url(#orbG)"/>
+<circle cx="250" cy="315" r="82" fill="none" stroke="#CE93D8" stroke-width="3.5" opacity="0.46"/>
+<circle cx="250" cy="315" r="75" fill="#2A0060" opacity="0.3"/>
+<path d="M194,304 Q222,268 250,304 Q278,340 306,304" stroke="#E040FB" stroke-width="2.5" fill="none" opacity="0.76"/>
+<path d="M194,328 Q222,292 250,328 Q278,364 306,328" stroke="#40C4FF" stroke-width="2.5" fill="none" opacity="0.76"/>
+<circle cx="224" cy="283" r="16" fill="#E040FB" opacity="0.34"/>
+<circle cx="278" cy="341" r="13" fill="#40C4FF" opacity="0.34"/>
+<ellipse cx="214" cy="270" rx="28" ry="18" fill="white" opacity="0.18"/>
+<polygon points="176,398 324,398 300,434 200,434" fill="#4A148C"/>
+<rect x="190" y="428" width="120" height="21" fill="#311B92" rx="6"/>
+<g transform="rotate(-30,622,226)">
+  <rect x="530" y="212" width="190" height="33" fill="#7C4DFF" rx="10"/>
+  <rect x="710" y="208" width="48" height="25" fill="#651FFF" rx="8"/>
+  <circle cx="540" cy="228" r="29" fill="#B39DDB"/>
+  <circle cx="540" cy="228" r="20" fill="#7C4DFF" opacity="0.52"/>
+  <circle cx="534" cy="221" r="8" fill="white" opacity="0.24"/>
+</g>
+<line x1="602" y1="358" x2="548" y2="466" stroke="#7C4DFF" stroke-width="7" stroke-linecap="round"/>
+<line x1="602" y1="358" x2="602" y2="469" stroke="#7C4DFF" stroke-width="7" stroke-linecap="round"/>
+<line x1="602" y1="358" x2="656" y2="466" stroke="#7C4DFF" stroke-width="7" stroke-linecap="round"/>
+<circle cx="602" cy="356" r="12" fill="#651FFF"/>
+<rect x="658" y="264" width="140" height="162" fill="#1A237E" rx="8"/>
+<rect x="666" y="274" width="24" height="70" fill="#D32F2F"/>
+<rect x="694" y="274" width="22" height="70" fill="#388E3C"/>
+<rect x="720" y="274" width="26" height="70" fill="#7B1FA2"/>
+<rect x="750" y="274" width="20" height="70" fill="#F57C00"/>
+<rect x="666" y="352" width="28" height="70" fill="#0097A7"/>
+<rect x="698" y="352" width="22" height="70" fill="#C62828"/>
+<rect x="724" y="352" width="22" height="70" fill="#4527A0"/>
+<rect x="750" y="352" width="22" height="70" fill="#2E7D32"/>
+<text x="388" y="207" font-size="32" fill="#FFD700" opacity="0.9">✨</text>
+<text x="144" y="172" font-size="26" fill="#E040FB" opacity="0.86">✨</text>
+<text x="460" y="310" font-size="24" fill="#40C4FF" opacity="0.76">✨</text>
+<ellipse cx="400" cy="465" rx="368" ry="35" fill="#7C4DFF" opacity="0.14"/>
+<rect y="448" width="800" height="52" fill="#04001A"/>
+<text x="400" y="492" text-anchor="middle" font-size="20" fill="#CE93D8" font-family="Nunito,sans-serif" font-weight="800">Det magiske rommet! 🔮✨</text>`;
+}
+];
+
+// ============================================================
+// INIT
+// ============================================================
+DOLLS.forEach((d,i)=>{
+  const el=document.getElementById('sd'+i);
+  const pre={hair:i%4,hc:d.defHair,top:d.defTop,bot:0,shoes:i%3,hat:d.defHat};
+  drawChar(el,i,pre);
+});
+</script>
+</body>
+</html>
