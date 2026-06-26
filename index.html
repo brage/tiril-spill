@@ -61,9 +61,18 @@
 <div id="screen-room" class="screen">
   <div class="r-hdr">
     <div class="r-ttl" id="r-ttl">Rom</div>
+    <button class="furn-btn" onclick="toggleFurnPanel()">🛋️ <span class="cat-txt">Møbler</span></button>
     <button class="lbtn" onclick="leaveRoom()">← Tilbake til gaten</button>
   </div>
-  <div class="r-main"></div>
+  <div class="r-main">
+    <div class="r-container" id="r-container">
+      <div class="room-bg" id="room-bg"></div>
+      <div class="furn-layer" id="furn-layer"></div>
+    </div>
+  </div>
+  <div class="furn-panel" id="furn-panel">
+    <div class="furn-shop" id="furn-shop"></div>
+  </div>
 </div>
 
 <script src="game.js"></script>

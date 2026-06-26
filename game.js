@@ -338,6 +338,124 @@ function updateAv(){
 }
 
 // ============================================================
+// FURNITURE
+// ============================================================
+const ROOM_FURNITURE=[
+  [{id:'sofa',e:'🛋️',l:'Sofa'},{id:'tv',e:'📺',l:'TV'},{id:'plant',e:'🪴',l:'Plante'},
+   {id:'lamp',e:'💡',l:'Lampe'},{id:'coffee',e:'☕',l:'Kaffe'},{id:'books',e:'📚',l:'Bøker'}],
+  [{id:'cake',e:'🍰',l:'Kake'},{id:'chair',e:'🪑',l:'Stol'},{id:'muffin',e:'🧁',l:'Muffins'},
+   {id:'pan',e:'🍳',l:'Panne'},{id:'tea',e:'🫖',l:'Te'},{id:'bowl',e:'🥣',l:'Bolle'}],
+  [{id:'bed',e:'🛏️',l:'Seng'},{id:'crown',e:'👑',l:'Krone'},{id:'mirror',e:'🪞',l:'Speil'},
+   {id:'gem',e:'💎',l:'Smykke'},{id:'flower',e:'🌸',l:'Blomst'},{id:'bow',e:'🎀',l:'Sløyfe'}],
+  [{id:'bear',e:'🧸',l:'Bamse'},{id:'target',e:'🎯',l:'Mål'},{id:'palette',e:'🎨',l:'Maling'},
+   {id:'ball',e:'⚽',l:'Ball'},{id:'blocks',e:'🧱',l:'Klosser'},{id:'kite',e:'🪁',l:'Drage'}],
+  [{id:'crystal',e:'🔮',l:'Krystall'},{id:'star',e:'⭐',l:'Stjerne'},{id:'moon',e:'🌙',l:'Måne'},
+   {id:'wand',e:'🪄',l:'Tryllestav'},{id:'sparkle',e:'💫',l:'Gnist'},{id:'rainbow',e:'🌈',l:'Regnbue'}],
+];
+const FURN_DEFAULTS=[
+  [{id:'sofa',x:30,y:62},{id:'tv',x:72,y:44},{id:'plant',x:90,y:72}],
+  [{id:'cake',x:50,y:54},{id:'chair',x:28,y:66},{id:'tea',x:74,y:62}],
+  [{id:'bed',x:24,y:58},{id:'mirror',x:72,y:44},{id:'flower',x:88,y:72}],
+  [{id:'bear',x:34,y:62},{id:'ball',x:66,y:66},{id:'palette',x:82,y:44}],
+  [{id:'crystal',x:45,y:54},{id:'star',x:24,y:42},{id:'moon',x:76,y:42}],
+];
+const furnPos=[null,null,null,null,null];
+
+function initRoomFurniture(idx){
+  if(furnPos[idx])return;
+  furnPos[idx]={};
+  FURN_DEFAULTS[idx].forEach(d=>{furnPos[idx][d.id]={x:d.x,y:d.y};});
+}
+
+function renderFurniture(idx){
+  const layer=document.getElementById('furn-layer');
+  if(!layer||!furnPos[idx])return;
+  layer.innerHTML='';
+  ROOM_FURNITURE[idx].forEach(item=>{
+    const p=furnPos[idx][item.id];
+    if(!p)return;
+    const el=document.createElement('div');
+    el.className='furn-item';
+    el.dataset.id=item.id;
+    el.dataset.room=idx;
+    el.style.left=p.x+'%';
+    el.style.top=p.y+'%';
+    el.innerHTML=`<div class="furn-inner"><span class="furn-emoji">${item.e}</span><span class="furn-lbl">${item.l}</span></div>`;
+    el.addEventListener('pointerdown',startDrag);
+    layer.appendChild(el);
+  });
+}
+
+function renderFurnShop(idx){
+  const shop=document.getElementById('furn-shop');
+  if(!shop)return;
+  const pos=furnPos[idx]||{};
+  shop.innerHTML=ROOM_FURNITURE[idx].map(item=>{
+    const placed=!!pos[item.id];
+    return`<button class="fshop-btn${placed?' fshop-placed':''}" onclick="toggleFurniture(${idx},'${item.id}')" title="${placed?'Klikk for å fjerne '+item.l:'Legg til '+item.l}">
+      <span style="font-size:1.6rem;line-height:1">${item.e}</span>
+      <span style="font-size:0.48rem;font-weight:800;color:#666">${item.l}</span>
+    </button>`;
+  }).join('');
+}
+
+function toggleFurniture(idx,id){
+  if(!furnPos[idx])furnPos[idx]={};
+  if(furnPos[idx][id]){
+    sfxClick();
+    delete furnPos[idx][id];
+  } else {
+    sfxPop();
+    furnPos[idx][id]={x:50,y:45};
+  }
+  renderFurniture(idx);
+  renderFurnShop(idx);
+}
+
+function toggleFurnPanel(){
+  sfxClick();
+  const p=document.getElementById('furn-panel');
+  const b=document.querySelector('.furn-btn');
+  p.classList.toggle('open');
+  if(b)b.classList.toggle('open',p.classList.contains('open'));
+}
+
+// drag-and-drop for furniture
+let _drag=null;
+
+function startDrag(e){
+  e.preventDefault();
+  const el=e.currentTarget;
+  el.setPointerCapture(e.pointerId);
+  const cr=document.getElementById('r-container').getBoundingClientRect();
+  _drag={el,room:+el.dataset.room,id:el.dataset.id,
+    sx:e.clientX,sy:e.clientY,
+    ox:parseFloat(el.style.left),oy:parseFloat(el.style.top),cr};
+  el.classList.add('dragging');
+  el.onpointermove=onDrag;
+  el.onpointerup=el.onpointercancel=endDrag;
+}
+
+function onDrag(e){
+  if(!_drag)return;
+  const{el,cr,sx,sy,ox,oy}=_drag;
+  const nx=Math.max(4,Math.min(96,ox+(e.clientX-sx)/cr.width*100));
+  const ny=Math.max(4,Math.min(96,oy+(e.clientY-sy)/cr.height*100));
+  el.style.left=nx+'%';
+  el.style.top=ny+'%';
+}
+
+function endDrag(e){
+  if(!_drag)return;
+  const{el,room,id}=_drag;
+  el.classList.remove('dragging');
+  el.onpointermove=el.onpointerup=el.onpointercancel=null;
+  furnPos[room][id]={x:parseFloat(el.style.left),y:parseFloat(el.style.top)};
+  sfxClick();
+  _drag=null;
+}
+
+// ============================================================
 // NAVIGATION
 // ============================================================
 function showScreen(id){
@@ -363,10 +481,22 @@ function enterRoom(idx){
   if(g){g.classList.add('hglow-on');setTimeout(()=>g.classList.remove('hglow-on'),1200);}
   state.room=idx;
   document.getElementById('r-ttl').textContent=ROOMS[idx].t;
-  document.querySelector('.r-main').innerHTML=ROOM_SVGS[idx];
+  document.getElementById('room-bg').innerHTML=ROOM_SVGS[idx];
+  const fp=document.getElementById('furn-panel');
+  if(fp)fp.classList.remove('open');
+  const fb=document.querySelector('.furn-btn');
+  if(fb)fb.classList.remove('open');
+  initRoomFurniture(idx);
+  renderFurniture(idx);
+  renderFurnShop(idx);
   setTimeout(()=>showScreen('room'),400);
 }
-function leaveRoom(){sfxWhoosh();showScreen('neighborhood');}
+function leaveRoom(){
+  sfxWhoosh();
+  const fp=document.getElementById('furn-panel');
+  if(fp)fp.classList.remove('open');
+  showScreen('neighborhood');
+}
 
 // ============================================================
 // ASSET LOADING
